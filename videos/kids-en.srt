@@ -1,0 +1,111 @@
+1
+00:00:01,700 --> 00:00:02,325
+Hello!
+
+2
+00:00:02,438 --> 00:00:09,988
+Today, we bring to life a robot that talks, that listens, that shows its feelings, and that controls a micro:bit!
+
+3
+00:00:11,884 --> 00:00:13,971
+Here is the Talking Robot app.
+
+4
+00:00:14,059 --> 00:00:17,223
+On the left, you type, and you make the robot talk.
+
+5
+00:00:17,322 --> 00:00:20,134
+Below, the Bluetooth for the micro:bit.
+
+6
+00:00:20,234 --> 00:00:23,610
+On the right, the robot's face, and its emotions.
+
+7
+00:00:25,476 --> 00:00:27,976
+Type a sentence, then click Speak.
+
+8
+00:00:28,076 --> 00:00:32,501
+The robot says it out loud, and its mouth moves with every word!
+
+9
+00:00:34,376 --> 00:00:37,863
+In Voice and Language, pick a language and a voice.
+
+10
+00:00:37,951 --> 00:00:43,663
+Change the speed, and the pitch: a deep giant voice, or a tiny mouse voice!
+
+11
+00:00:45,532 --> 00:00:48,257
+Click Listen, and speak into the microphone.
+
+12
+00:00:48,370 --> 00:00:52,633
+The robot writes what you say, then says it back all by itself!
+
+13
+00:00:54,480 --> 00:00:56,705
+The robot has lots of emotions.
+
+14
+00:00:56,818 --> 00:01:00,443
+Happy, sad, surprised, angry, sleepy.
+
+15
+00:01:00,530 --> 00:01:04,254
+Click an emotion: its eyes and mouth change right away.
+
+16
+00:01:06,141 --> 00:01:12,691
+For the micro:bit, open MakeCode, paste the workshop program, then drag the .hex file onto the board.
+
+17
+00:01:12,791 --> 00:01:13,391
+Ready!
+
+18
+00:01:15,256 --> 00:01:17,193
+Click Connect, and pick your board.
+
+19
+00:01:17,294 --> 00:01:21,719
+Now every word goes to the micro:bit, and the board answers OK.
+
+20
+00:01:21,831 --> 00:01:25,793
+Click an emotion: the micro:bit makes the same face!
+
+21
+00:01:27,660 --> 00:01:29,285
+It knows magic words.
+
+22
+00:01:29,385 --> 00:01:31,373
+Say left: an arrow!
+
+23
+00:01:31,498 --> 00:01:32,898
+I am happy: a smile!
+
+24
+00:01:32,998 --> 00:01:34,710
+Spin: it turns around.
+
+25
+00:01:34,823 --> 00:01:36,947
+And banana: it sings!
+
+26
+00:01:38,803 --> 00:01:41,128
+Everything is free, in your browser.
+
+27
+00:01:41,241 --> 00:01:43,841
+The workshop booklet is waiting for you too.
+
+28
+00:01:43,941 --> 00:01:45,716
+Now make your robot talk!

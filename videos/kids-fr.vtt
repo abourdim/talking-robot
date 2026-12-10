@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:01.699 --> 00:00:02.624
+Bonjour !
+
+00:00:03.169 --> 00:00:09.621
+Aujourd'hui, on fait vivre un robot qui parle, qui écoute, qui montre ses émotions, et qui commande un micro:bit !
+
+00:00:11.991 --> 00:00:13.786
+Voici l'appli Robot Parlant.
+
+00:00:14.343 --> 00:00:17.143
+À gauche, tu écris et tu fais parler le robot.
+
+00:00:17.689 --> 00:00:20.342
+Plus bas, le Bluetooth pour le micro:bit.
+
+00:00:20.899 --> 00:00:24.005
+À droite, le visage du robot, et ses émotions.
+
+00:00:26.363 --> 00:00:28.930
+Écris une phrase, puis clique sur Parler.
+
+00:00:29.475 --> 00:00:32.851
+Le robot la dit à voix haute, et sa bouche bouge avec chaque mot !
+
+00:00:35.215 --> 00:00:37.893
+Dans Voix et langue, choisis une langue et une voix.
+
+00:00:38.437 --> 00:00:43.259
+Change la vitesse, et la hauteur : une voix grave de géant, ou une petite voix de souris !
+
+00:00:45.627 --> 00:00:48.206
+Clique sur Écouter, et parle dans le micro.
+
+00:00:48.763 --> 00:00:52.152
+Le robot écrit ce que tu dis, puis il le répète tout seul !
+
+00:00:54.503 --> 00:00:56.200
+Le robot a plein d'émotions.
+
+00:00:56.745 --> 00:01:00.501
+Content, triste, surpris, fâché, endormi.
+
+00:01:01.058 --> 00:01:04.593
+Clique sur une émotion : ses yeux et sa bouche changent tout de suite.
+
+00:01:06.955 --> 00:01:13.505
+Pour le micro:bit, on ouvre MakeCode, on colle le programme de l'atelier, puis on glisse le fichier .hex sur la carte.
+
+00:01:14.050 --> 00:01:14.730
+Prêt !
+
+00:01:17.079 --> 00:01:19.720
+Clique sur Connecter, et choisis ta carte.
+
+00:01:20.264 --> 00:01:24.351
+Maintenant, chaque mot part vers le micro:bit, et la carte répond OK.
+
+00:01:24.897 --> 00:01:28.150
+Clique sur une émotion : le micro:bit fait la même tête !
+
+00:01:30.515 --> 00:01:32.114
+Il connaît des mots magiques.
+
+00:01:32.659 --> 00:01:34.491
+Dis gauche : une flèche !
+
+00:01:35.036 --> 00:01:37.027
+Je suis content : un sourire !
+
+00:01:37.573 --> 00:01:39.429
+Tourne : il fait un tour.
+
+00:01:39.975 --> 00:01:41.794
+Et banana : il chante !
+
+00:01:44.143 --> 00:01:46.588
+Tout est gratuit, dans ton navigateur.
+
+00:01:47.132 --> 00:01:49.148
+Le livret de l'atelier t'attend aussi.
+
+00:01:49.693 --> 00:01:51.611
+À toi de faire parler ton robot !

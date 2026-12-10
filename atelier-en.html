@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>“Make your robot talk” workshop · printable</title>
+<link rel="icon" href="assets/logo-wdiy.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+/* A4 booklet: one .page per sheet. Print from the browser (Ctrl+P), A4, margins "none", background graphics on. */
+@page{size:A4;margin:0}
+:root{
+  --ink:#1d2552; --soft:#5e6a90; --line:#c2e3cf; --sky:#e6f6ec;
+  --orange:#15803d; --blue:#3f6df2; --pink:#e83e8c; --purple:#7c5cff;
+  --green:#22c55e; --yellow:#facc15; --red:#ef4444; --case:#1f2440; --app:#0b1226;
+  --kid:"Baloo Bhaijaan 2","Comic Sans MS",system-ui,sans-serif; --ui:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{background:#8a93ad}
+body{margin:0;color:var(--ink);font:500 11.5pt/1.45 var(--ui);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:10mm auto;background:#fff;position:relative;overflow:hidden;padding:16mm 16mm 18mm;box-shadow:0 6px 30px rgba(0,0,0,.25);display:flex;flex-direction:column}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;break-after:page}.noprint{display:none!important}}
+.noprint{position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:8px}
+.noprint a,.noprint button{font:700 14px var(--ui);background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;text-decoration:none}
+.noprint button{background:var(--orange)}
+
+/* page frame */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6mm}
+.top img{height:13mm}
+.tag{font:800 8.5pt var(--ui);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--orange);padding:1.4mm 3.4mm;border-radius:99px}
+.tag.blue{background:var(--blue)} .tag.s1{background:#16a34a} .tag.s2{background:var(--blue)} .tag.s3{background:var(--purple)}
+.foot{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font:500 8.5pt var(--ui);color:var(--soft);border-top:1px solid var(--line);padding-top:2mm}
+h1,h2,h3{font-family:var(--kid);line-height:1.05;margin:0}
+h2{font-size:26pt;font-weight:800}
+h3{font-size:14pt;font-weight:800;margin:5mm 0 2mm}
+.eyebrow{font:800 9pt var(--ui);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1mm}
+p{margin:0 0 2.5mm}
+.name{display:flex;gap:6mm;font:700 11pt var(--kid);margin:3mm 0 4mm}
+.name span{flex:1;border-bottom:1.5px dashed var(--soft);padding-bottom:1mm}
+.box{border:2px solid var(--line);border-radius:5mm;padding:4mm 5mm}
+.tip{background:var(--sky);border-radius:4mm;padding:3mm 4.5mm;font-size:10.5pt}
+.tip b{color:var(--orange)}
+.warn{background:#fdf2e3;border-inline-start:5px solid #d97706}
+.warn b{color:#b45309}
+.xp{background:#f1edff;border-inline-start:5px solid var(--purple)}
+.xp b{color:#5b3fd6}
+.kid{font-family:var(--kid);font-size:13.5pt;font-weight:600;line-height:1.3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+table{border-collapse:collapse;width:100%}
+th,td{border:1.5px solid var(--line);padding:2.2mm 3mm;text-align:start;vertical-align:top}
+th{background:var(--sky);font:800 10pt var(--ui)}
+.write{height:11mm}
+.num{font:800 10pt var(--mono)}
+.mono{font-family:var(--mono);font-variant-ligatures:none}
+.chk{display:inline-block;width:5mm;height:5mm;border:2px solid var(--ink);border-radius:1.2mm;vertical-align:-1mm;margin-inline-end:2mm}
+.emoji{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;line-height:1}
+ul{margin:0 0 2mm;padding-inline-start:5mm} li{margin:.6mm 0}
+/* denser pages (guide) */
+.dense{font-size:10pt;line-height:1.38}
+.dense h3{margin:3.5mm 0 1.5mm}
+.dense th,.dense td{padding:1.4mm 2.4mm}
+.dense .tip{padding:2.4mm 3.5mm;font-size:9.5pt}
+.dense .num{white-space:nowrap}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 5mm;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;margin:0;padding-inline-start:7mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:5mm;height:5mm;border-radius:50%;background:var(--purple);color:#fff;font:800 8pt/5mm var(--ui);text-align:center}
+
+/* the 5x5 LED screen, to colour in or printed lit */
+.g5{display:inline-grid;grid-template-columns:repeat(5,6.4mm);gap:1.4mm;background:var(--case);padding:2.6mm;border-radius:3mm;direction:ltr}
+.g5 i{width:6.4mm;height:6.4mm;border-radius:1mm;background:#fff;display:block}
+.g5.lit i{background:#4a2323}
+.g5.lit i.on{background:#ff3b30}
+.g5.md{grid-template-columns:repeat(5,5mm);gap:1.2mm;padding:2mm}
+.g5.md i{width:5mm;height:5mm}
+.g5.sm{grid-template-columns:repeat(5,4mm);gap:1mm;padding:1.8mm}
+.g5.sm i{width:4mm;height:4mm}
+/* app buttons, as they look in the Playground */
+.ab{display:inline-block;font:800 9.5pt var(--ui);color:#fff;background:var(--app);border-radius:2mm;padding:.8mm 2.6mm;white-space:nowrap}
+.ab.go{background:var(--green);color:#04210f}
+.chart{border-radius:3mm;background:var(--app);height:34mm;position:relative;overflow:hidden}
+.chart::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 6.5mm,#1e293b 6.5mm 6.8mm)}
+/* maze for the gamepad */
+.maze{display:inline-grid;grid-template-columns:repeat(6,12mm);border:2.5px solid var(--ink);direction:ltr}
+.maze i{width:12mm;height:12mm;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16pt}
+.maze i.w{background:#c9cbd8}
+
+/* cover */
+.cover{background:linear-gradient(180deg,var(--sky),#fff 70%)}
+.cover h1{font-size:44pt;font-weight:800;line-height:.95;margin:2mm 0 3mm}
+.cover .box{font-size:10pt;padding:3mm 4.5mm}
+.badges{display:flex;gap:2mm;flex-wrap:wrap;margin:3mm 0 4mm}
+.badges span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:1mm 3mm;font:700 9pt var(--ui)}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:3mm;align-items:baseline;border-bottom:1px dotted var(--line);padding:.35mm 0}
+.toc li b{font-family:var(--kid);font-size:10.5pt}
+.toc li span{margin-inline-start:auto;color:var(--soft);font-size:9pt}
+.toc li.s{border:0;padding-top:1.2mm;font:800 8.5pt var(--ui);letter-spacing:.08em;text-transform:uppercase}
+
+/* certificate */
+.cert{border:3mm solid var(--orange);border-radius:8mm;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10mm;background:radial-gradient(circle at 50% 30%,#fff,var(--sky))}
+.cert h2{font-size:40pt;color:var(--orange)}
+.cert .line{width:70%;border-bottom:2px dashed var(--soft);height:14mm;margin:4mm auto}
+
+/* ---- Talking Robot additions ---- */
+.cover{background:linear-gradient(180deg,#dcf4e4,#fff 70%)}
+.cover h1 span{color:var(--orange)}
+.shot{position:relative;border:1.2mm solid var(--ink);border-radius:3mm;overflow:hidden;background:#020617}
+.shot img{display:block;width:100%}
+.mk{position:absolute;border:.8mm solid #facc15;border-radius:1.6mm;box-shadow:0 0 0 .5mm var(--ink)}
+.nb{position:absolute;width:7mm;height:7mm;border-radius:50%;background:#facc15;border:.6mm solid var(--ink);font:800 10pt/5.6mm var(--ui);text-align:center;color:var(--ink)}
+.nbi{display:inline-block;width:6mm;height:6mm;border-radius:50%;background:#facc15;border:.5mm solid var(--ink);font:800 9pt/4.9mm var(--ui);text-align:center;margin-inline-end:2mm;vertical-align:middle}
+.cap{border-radius:2.5mm;display:block;width:100%;border:.6mm solid var(--ink)}
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.faces div{text-align:center}
+.faces img{width:100%;border-radius:2.5mm;display:block}
+.faces span{display:block;border-bottom:1.5px dashed var(--soft);height:8mm;margin-top:1mm}
+.g5.ss{grid-template-columns:repeat(5,2.4mm);gap:.5mm;padding:1mm;border-radius:1.2mm}
+.g5.ss i{width:2.4mm;height:2.4mm;border-radius:.4mm}
+.g5.xxs{grid-template-columns:repeat(5,1.2mm);gap:.3mm;padding:.6mm;border-radius:.8mm}
+.g5.xxs i{width:1.2mm;height:1.2mm;border-radius:.2mm}
+.g5.xs{grid-template-columns:repeat(5,1.6mm);gap:.4mm;padding:.8mm;border-radius:1mm}
+.g5.xs i{width:1.6mm;height:1.6mm;border-radius:.3mm}
+.code{flex:none;column-count:2;column-gap:6mm;column-rule:1px solid #334;font:600 7.2pt/1.34 var(--mono);background:#0b1226;color:#e2e8f0;border-radius:3mm;padding:3mm 4mm;white-space:pre;direction:ltr;text-align:left;margin:0;overflow:hidden}
+.tok{font:700 9.5pt var(--mono);direction:ltr;unicode-bidi:isolate;background:#eef2ff;border:1px solid #c7d2fe;border-radius:1.5mm;padding:.3mm 1.6mm;display:inline-block;margin:.5mm}
+.tok.back{background:#dcfce7;border-color:#86efac}
+.cert{background:radial-gradient(circle at 50% 30%,#fff,#dcf4e4)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.kw{font:700 8.2pt var(--mono);direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<div class="noprint"><a href="./">The app</a><button onclick="print()">Print</button></div>
+<section class="page cover">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag ">Printable workshop</span></div></div>
+
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6mm">
+ <div style="flex:1">
+  <div class="eyebrow" style="color:var(--orange)">A micro:bit V2 workshop · with the Talking Robot app</div>
+  <h1>Make your<br><span>robot talk!</span></h1>
+  <p class="kid">A robot that talks, listens, changes its face… and controls a micro:bit. Kids discover text-to-speech, speech recognition and Bluetooth, by playing.</p>
+  <div class="badges"><span>ages 8–14</span><span>3 sessions of 1 h</span><span>2–3 kids per computer</span><span>no wiring</span></div>
+ </div>
+ <div style="display:flex;flex-direction:column;align-items:center;gap:4mm;padding-top:2mm"><svg style="height:44mm" viewBox="0 0 260 310"><line x1="130" y1="4" x2="130" y2="26" stroke="#94a3b8" stroke-width="6"/><circle cx="130" cy="30" r="12" fill="#f43f5e"/>
+<rect x="8" y="22" width="244" height="284" rx="42" fill="#0f1b2d" stroke="#334155" stroke-width="5"/>
+<line x1="42" y1="56" x2="108" y2="56" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="152" y1="56" x2="218" y2="56" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+<path d="M59.0 87.0 H101.0 A14 14 0 0 1 115.0 101.0 V123.0 A14 14 0 0 1 101.0 137.0 H59.0 A14 14 0 0 1 45.0 123.0 V101.0 A14 14 0 0 1 59.0 87.0 Z" fill="#0b3d24"/><path d="M159.0 87.0 H201.0 A14 14 0 0 1 215.0 101.0 V123.0 A14 14 0 0 1 201.0 137.0 H159.0 A14 14 0 0 1 145.0 123.0 V101.0 A14 14 0 0 1 159.0 87.0 Z" fill="#0b3d24"/><circle cx="80" cy="112" r="13" fill="#22c55e"/><circle cx="180" cy="112" r="13" fill="#22c55e"/>
+<rect x="40" y="166" width="180" height="90" rx="22" fill="#050b16"/><path d="M72 190 Q130 262 188 190 Z" fill="#334155" stroke="#22c55e" stroke-width="4"/><rect x="75" y="272" width="110" height="12" rx="6" fill="#1e293b"/></svg><div style="display:flex;gap:3mm;align-items:center"><span class="g5 lit md"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><img src="assets/robot-wow.svg" style="height:16mm" alt=""></div></div>
+</div>
+<div class="grid2">
+ <div class="box"><h3 style="margin-top:0">Kids will learn</h3><ul><li>that a computer can <b>read text</b> out loud;</li><li>that it can <b>listen</b> and write down what we say;</li><li>how to tune a voice: <b>language, rate, pitch</b>;</li><li>how to put a <b>program</b> on the micro:bit;</li><li>how <b>words</b> travel over Bluetooth to the board.</li></ul></div>
+ <div class="box"><h3 style="margin-top:0">In this booklet</h3><ul class="toc"><li><b>Leader’s guide</b><span>p. 2</span></li><li><b>Sessions and answer key</b><span>p. 3</span></li><li class="s">Session 1 · talk and listen</li><li><b>1 · Discover the app</b><span>p. 4</span></li><li><b>2 · I make the robot talk</b><span>p. 5</span></li><li><b>3 · Voices</b><span>p. 6</span></li><li><b>4 · The robot listens</b><span>p. 7</span></li><li class="s">Session 2 · emotions and micro:bit</li><li><b>5 · Emotions</b><span>p. 8</span></li><li><b>6 · The program</b><span>p. 9</span></li><li><b>7 · I connect</b><span>p. 10</span></li><li class="s">Session 3 · magic words</li><li><b>8 · Magic words</b><span>p. 11</span></li><li><b>Certificate</b><span>p. 12</span></li></ul></div>
+</div>
+<div style="margin-top:auto;display:flex;gap:5mm;align-items:center" class="box">
+ <img src="share/qr-app.svg" style="height:22mm" alt="">
+ <div style="font-size:10pt;flex:1"><p><b>The app:</b> <span class="ltr">abourdim.github.io/talking-robot</span></p><p style="margin:0"><b>The kids’ video:</b> <span class="ltr">abourdim.github.io/talking-robot/videos/kids-en.mp4</span></p></div>
+ <img src="share/qr-vid-en.svg" style="height:22mm" alt="">
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>Make your robot talk · 1</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag blue">For the leader</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">Getting ready</div><h2>Leader’s guide</h2>
+<div class="dense">
+<h3>Materials, per group</h3>
+<table><tr><th>What</th><th>Details</th></tr><tr><td><b>Computer</b></td><td>Chrome or Edge, on Windows, Mac or Chromebook. Bluetooth on. Speakers or headphones.</td></tr><tr><td><b>Microphone</b></td><td>The built-in one is enough. A headset helps in a noisy room.</td></tr><tr><td><b>1 micro:bit V2</b></td><td>For session 2: it shows emotions and arrows, and plays notes.</td></tr><tr><td><b>1 USB cable + batteries</b></td><td>The cable to send the program; 2 AAA batteries afterwards.</td></tr><tr><td><b>This booklet</b></td><td>One sheet per kid, and pencils.</td></tr></table>
+<h3>Before the workshop (20 min)</h3>
+<ol class="steps"><li>Open <b class="ltr">abourdim.github.io/talking-robot</b> in Chrome or Edge (an <b>https</b> address, or the mic will not work).</li><li>Pick the app language with the flags at the top.</li><li>Click Speak: the robot must talk. If not, install a voice in the computer’s settings.</li><li>Click Listen and allow the microphone.</li><li>Open <b>makecode.microbit.org</b>, new project, switch to JavaScript.</li><li>Extensions → add <b>bluetooth</b> (accept removing “radio”).</li><li>Paste the <b class="ltr">makecode.ts</b> program (sheet 6), then Project Settings → “No Pairing Required”.</li><li>Download the <b>.hex</b>, drag it onto the MICROBIT drive, then test: Connect → type “left”.</li></ol>
+<h3>Quick troubleshooting</h3>
+<table><tr><th>Problem</th><th>Fix</th></tr><tr><td>The robot does not talk</td><td>Turn the sound up. Open Voice & Language and pick another voice. On Windows: Settings → Time & language → Speech, add a voice.</td></tr><tr><td>“Listen” does nothing</td><td>Chrome or Edge only, page on https. Allow the mic (icon left of the address).</td></tr><tr><td>Connect finds no board</td><td>Chrome or Edge (not Safari, not iPhone), Bluetooth on, board with the sheet 6 program.</td></tr><tr><td>The micro:bit ignores a word</td><td>Type it without accents: the app only sends the letters a to z.</td></tr></table>
+<div class="tip warn" style="margin-top:3mm"><b>Good to know:</b> talking and listening work in every language of the app. But the micro:bit only understands words in Latin letters, in English or French, without accents.</div>
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>Make your robot talk · 2</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag blue">For the leader</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">Getting ready</div><h2>The three sessions</h2>
+<div class="dense">
+<h3>Session 1 · Talk and listen (1 h)</h3><table><tr><td class="num" style="width:16mm">0:00</td><td>Kids’ video (2 min). Who has ever talked to a voice assistant?</td></tr><tr><td class="num" style="width:16mm">0:10</td><td>Sheet 1: discover the app, find its 5 parts.</td></tr><tr><td class="num" style="width:16mm">0:20</td><td>Sheet 2: make the robot talk. Sheet 3: change its voice.</td></tr><tr><td class="num" style="width:16mm">0:45</td><td>Sheet 4: the robot listens. Compare what we say with what it writes.</td></tr></table><h3>Session 2 · Emotions and micro:bit (1 h)</h3><table><tr><td class="num" style="width:16mm">0:00</td><td>Sheet 5: the robot’s emotions and the micro:bit’s.</td></tr><tr><td class="num" style="width:16mm">0:20</td><td>Sheet 6: the program (already on the board if the leader did it).</td></tr><tr><td class="num" style="width:16mm">0:35</td><td>Sheet 7: connect, watch the words go out and come back.</td></tr></table><h3>Session 3 · Magic words (1 h)</h3><table><tr><td class="num" style="width:16mm">0:00</td><td>Sheet 8: test the magic words, typed then spoken.</td></tr><tr><td class="num" style="width:16mm">0:30</td><td>The show: each team writes 4 lines for its robot.</td></tr><tr><td class="num" style="width:16mm">0:50</td><td>Certificates.</td></tr></table>
+<h3>Answer key for sheet 5</h3>
+<div class="faces" style="grid-template-columns:repeat(8,1fr);gap:2mm"><div><img src="assets/captures/emo-happy.jpg" alt=""><b style="font-size:8.5pt">Happy</b></div><div><img src="assets/captures/emo-sad.jpg" alt=""><b style="font-size:8.5pt">Sad</b></div><div><img src="assets/captures/emo-angry.jpg" alt=""><b style="font-size:8.5pt">Angry</b></div><div><img src="assets/captures/emo-surprised.jpg" alt=""><b style="font-size:8.5pt">Surprised</b></div><div><img src="assets/captures/emo-sleepy.jpg" alt=""><b style="font-size:8.5pt">Sleepy</b></div><div><img src="assets/captures/emo-silly.jpg" alt=""><b style="font-size:8.5pt">Silly</b></div><div><img src="assets/captures/emo-robot.jpg" alt=""><b style="font-size:8.5pt">Robot</b></div><div><img src="assets/captures/emo-nerdy.jpg" alt=""><b style="font-size:8.5pt">Nerdy</b></div></div>
+<p style="font-size:9pt;color:var(--soft);margin-top:1.5mm">The names are those of the app’s buttons.</p>
+<h3>Sheet 7</h3>
+<p><span class="ltr" style="display:inline-block"><b>hello robot</b> → <span class=tok>2_hello</span> <span class=tok>2_robot</span></span><br><span class="ltr" style="display:inline-block"><b>turn right</b> → <span class=tok>1_turn</span> <span class=tok>1_right</span></span><br></p>
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>Make your robot talk · 3</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s1">Sheet 1</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:#16a34a">Session 1 · Sheet 1</div><h2>Discover the app</h2><div class="name"><span>Name:</span><span>Team:</span></div>
+<p class="kid">Here is the Talking Robot app. Find each part on your screen, and tick it.</p>
+<div class="shot"><img src="assets/captures/app-en.jpg" alt=""><div class="mk" style="left:8.958333333333334%;top:16.11111111111111%;width:39.72222222222222%;height:14.666666666666666%"></div><div class="nb" style="left:calc(8.958333333333334% - 3.5mm);top:calc(16.11111111111111% - 3.5mm)">1</div><div class="mk" style="left:8.958333333333334%;top:29.555555555555557%;width:25.13888888888889%;height:6.222222222222222%"></div><div class="nb" style="left:calc(8.958333333333334% - 3.5mm);top:calc(29.555555555555557% - 3.5mm)">2</div><div class="mk" style="left:7.916666666666667%;top:39.77777777777778%;width:41.80555555555556%;height:18.555555555555557%"></div><div class="nb" style="left:calc(7.916666666666667% - 3.5mm);top:calc(39.77777777777778% - 3.5mm)">3</div><div class="mk" style="left:61.736111111111114%;top:12.444444444444445%;width:18.88888888888889%;height:34.66666666666667%"></div><div class="nb" style="left:calc(61.736111111111114% - 3.5mm);top:calc(12.444444444444445% - 3.5mm)">4</div><div class="mk" style="left:51.875%;top:47.77777777777778%;width:38.611111111111114%;height:12.333333333333334%"></div><div class="nb" style="left:calc(51.875% - 3.5mm);top:calc(47.77777777777778% - 3.5mm)">5</div></div>
+<table style="margin-top:3mm"><tr><td style="width:9mm"><span class="chk"></span></td><td style="width:38mm"><span class="nbi">1</span><b>The text</b></td><td>Here you type what the robot will say.</td></tr><tr><td style="width:9mm"><span class="chk"></span></td><td style="width:38mm"><span class="nbi">2</span><b>The buttons</b></td><td>Speak, Stop, Listen, Clear.</td></tr><tr><td style="width:9mm"><span class="chk"></span></td><td style="width:38mm"><span class="nbi">3</span><b>Bluetooth</b></td><td>To link the app to the micro:bit.</td></tr><tr><td style="width:9mm"><span class="chk"></span></td><td style="width:38mm"><span class="nbi">4</span><b>The face</b></td><td>Its eyes follow your mouse, its mouth moves when it talks.</td></tr><tr><td style="width:9mm"><span class="chk"></span></td><td style="width:38mm"><span class="nbi">5</span><b>Emotions</b></td><td>One click, and the robot changes its face.</td></tr></table>
+<div class="tip" style="margin-top:3mm"><b>And further down :</b> <b>Options</b> (speak after listening, continuous listening…), <b>Voice & Language</b>, and the <b>Log</b>: it notes everything the app does.</div>
+<h3>Questions</h3>
+<table><tr><td style="width:62%">How many emotions does the robot have?</td><td class="write" style="height:9mm"></td></tr><tr><td style="width:62%">Which button makes the robot stop talking?</td><td class="write" style="height:9mm"></td></tr><tr><td style="width:62%">What are the flags at the top for?</td><td class="write" style="height:9mm"></td></tr></table>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>Make your robot talk · 4</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s1">Sheet 2</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:#16a34a">Session 1 · Sheet 2</div><h2>I make the robot talk</h2><div class="name"><span>Name:</span><span>Team:</span></div>
+<div style="display:flex;gap:5mm;align-items:center">
+ <div style="flex:1.2"><img class="cap" src="assets/captures/talk-en.jpg" alt="" style=""></div>
+ <ol class="steps" style="flex:1;grid-template-columns:1fr;gap:2mm"><li>Click in the text box and clear the text.</li><li>Type a sentence.</li><li>Click <b>Speak</b> (or Ctrl + Enter).</li><li>Watch the robot’s mouth!</li></ol>
+</div>
+<h3>Make it say these sentences</h3>
+<table><tr><th>Sentence</th><th style="width:30mm">Did it say it right?</th></tr><tr><td><b>Hello, my name is Robo!</b></td><td><span class="chk"></span></td></tr><tr><td><b>She sells seashells by the seashore.</b></td><td><span class="chk"></span></td></tr><tr><td><b>1 2 3 4 5 6 7 8 9 10</b></td><td><span class="chk"></span></td></tr><tr><td><b>Ha ha ha! Hee hee hee!</b></td><td><span class="chk"></span></td></tr><tr><td><b>micro:bit</b></td><td><span class="chk"></span></td></tr></table>
+<h3>My sentence for the robot</h3>
+<div class="box" style="height:22mm;display:flex;align-items:flex-end;justify-content:flex-end"><svg style="height:16mm" viewBox="0 0 260 310"><line x1="130" y1="4" x2="130" y2="26" stroke="#94a3b8" stroke-width="6"/><circle cx="130" cy="30" r="12" fill="#f43f5e"/>
+<rect x="8" y="22" width="244" height="284" rx="42" fill="#0f1b2d" stroke="#334155" stroke-width="5"/>
+<line x1="42" y1="44" x2="108" y2="44" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="152" y1="44" x2="218" y2="44" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+<path d="M59.0 81.0 H101.0 A14 14 0 0 1 115.0 95.0 V129.0 A14 14 0 0 1 101.0 143.0 H59.0 A14 14 0 0 1 45.0 129.0 V95.0 A14 14 0 0 1 59.0 81.0 Z" fill="#0b3d24"/><path d="M159.0 81.0 H201.0 A14 14 0 0 1 215.0 95.0 V129.0 A14 14 0 0 1 201.0 143.0 H159.0 A14 14 0 0 1 145.0 129.0 V95.0 A14 14 0 0 1 159.0 81.0 Z" fill="#0b3d24"/><circle cx="80" cy="112" r="13" fill="#22c55e"/><circle cx="180" cy="112" r="13" fill="#22c55e"/>
+<rect x="40" y="166" width="180" height="90" rx="22" fill="#050b16"/><path d="M130.0 183.0 H130.0 A23 23 0 0 1 153.0 206.0 V216.0 A23 23 0 0 1 130.0 239.0 H130.0 A23 23 0 0 1 107.0 216.0 V206.0 A23 23 0 0 1 130.0 183.0 Z" fill="#334155" stroke="#22c55e" stroke-width="4"/><rect x="75" y="272" width="110" height="12" rx="6" fill="#1e293b"/></svg></div>
+<div class="tip" style="margin-top:3mm"><b>Did you know?</b> The robot does not “understand” what it reads: the computer turns letters into sounds. That is called <b>text-to-speech</b>.</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>Make your robot talk · 5</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s1">Sheet 3</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:#16a34a">Session 1 · Sheet 3</div><h2>Voices</h2><div class="name"><span>Name:</span><span>Team:</span></div>
+<div style="display:flex;gap:5mm;align-items:center">
+ <div style="flex:1"><img class="cap" src="assets/captures/voice-en.jpg" alt="" style=""></div>
+ <p class="kid" style="flex:1">Open <b>Voice & Language</b>. You can choose the language, the voice, the <b>rate</b> (speed) and the <b>pitch</b> (low or high).</p>
+</div>
+<h3>Voices</h3>
+<table class="dense"><tr><th>Rate</th><th>Pitch</th><th>The voice sounds like…</th></tr><tr><td>slow</td><td>low</td><td class="write" style="height:8mm"></td></tr><tr><td>fast</td><td>high</td><td class="write" style="height:8mm"></td></tr><tr><td>normal</td><td>normal</td><td class="write" style="height:8mm"></td></tr><tr><td>very fast</td><td>very low</td><td class="write" style="height:8mm"></td></tr></table>
+<h3>The casting</h3>
+<p>Find the settings for each character, and write them down.</p>
+<table class="dense"><tr><th>Character</th><th>Rate</th><th>Pitch</th></tr><tr><td><b>a giant</b></td><td class="write" style="height:8mm"></td><td></td></tr><tr><td><b>a mouse</b></td><td class="write" style="height:8mm"></td><td></td></tr><tr><td><b>a tired robot</b></td><td class="write" style="height:8mm"></td><td></td></tr><tr><td><b>a TV presenter</b></td><td class="write" style="height:8mm"></td><td></td></tr></table>
+<div class="tip" style="margin-top:3mm"><b>Tip:</b> the voices come from the computer. Another computer will have other voices! Pick the <b>English</b> language to read English.</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>Make your robot talk · 6</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s1">Sheet 4</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:#16a34a">Session 1 · Sheet 4</div><h2>The robot listens</h2><div class="name"><span>Name:</span><span>Team:</span></div>
+<ol class="steps" style="margin-bottom:3mm"><li>Click <b>Listen</b>.</li><li>The first time, allow the microphone.</li><li>Speak clearly, close to the mic.</li><li>The robot writes your sentence… and says it back!</li></ol>
+<h3>The options that change everything</h3>
+<div style="display:flex;gap:5mm;align-items:flex-start">
+ <div style="flex:1"><img class="cap" src="assets/captures/options-en.jpg" alt="" style="max-height:62mm;object-fit:cover;object-position:top"></div>
+ <table style="flex:1.2"><tr><th>Option</th><th>What it does</th></tr><tr><td><b>Auto speak after listening</b></td><td>The robot repeats what it heard.</td></tr><tr><td><b>Continuous listening</b></td><td>It listens all the time, hands-free.</td></tr><tr><td><b>Auto send to micro:bit</b></td><td>Every word heard goes to the board (sheet 7).</td></tr></table>
+</div>
+<h3>The robot listens</h3>
+<table><tr><th>What I said</th><th>What the robot wrote</th><th style="width:20mm">Same?</th></tr><tr><td class="write"></td><td></td><td></td></tr><tr><td class="write"></td><td></td><td></td></tr><tr><td class="write"></td><td></td><td></td></tr><tr><td class="write"></td><td></td><td></td></tr></table>
+<div class="tip" style="margin-top:3mm"><b>Did you know?</b> Writing down what we say is <b>speech recognition</b>. It makes more mistakes with noise, when we talk fast, or if the chosen language is wrong.</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>Make your robot talk · 7</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s2">Sheet 5</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">Session 2 · Sheet 5</div><h2>Emotions</h2><div class="name"><span>Name:</span><span>Team:</span></div>
+<p class="kid">Click each emotion in the app. Then write its name under the right face.</p>
+<div class="faces" style="grid-template-columns:repeat(8,1fr);gap:2mm"><div><img src="assets/captures/emo-sad.jpg" alt=""><span></span></div><div><img src="assets/captures/emo-happy.jpg" alt=""><span></span></div><div><img src="assets/captures/emo-sleepy.jpg" alt=""><span></span></div><div><img src="assets/captures/emo-nerdy.jpg" alt=""><span></span></div><div><img src="assets/captures/emo-angry.jpg" alt=""><span></span></div><div><img src="assets/captures/emo-robot.jpg" alt=""><span></span></div><div><img src="assets/captures/emo-surprised.jpg" alt=""><span></span></div><div><img src="assets/captures/emo-silly.jpg" alt=""><span></span></div></div>
+<h3>And on the micro:bit?</h3>
+<p>When the micro:bit is connected (sheet 7), clicking an emotion sends it <span class="ltr mono">EMO:happy</span>, <span class="ltr mono">EMO:sad</span>… and it makes the same face:</p>
+<div style="display:flex;flex-wrap:wrap;gap:2mm 3mm;justify-content:center"><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><div style="font-size:8pt;margin-top:.8mm">Neutral</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><div style="font-size:8pt;margin-top:.8mm">Happy</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span><div style="font-size:8pt;margin-top:.8mm">Sad</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span><div style="font-size:8pt;margin-top:.8mm">Angry</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><div style="font-size:8pt;margin-top:.8mm">Surprised</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><div style="font-size:8pt;margin-top:.8mm">Sleepy</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span><div style="font-size:8pt;margin-top:.8mm">Silly</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span><div style="font-size:8pt;margin-top:.8mm">Scared</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><div style="font-size:8pt;margin-top:.8mm">Laugh</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i></span><div style="font-size:8pt;margin-top:.8mm">Party</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><div style="font-size:8pt;margin-top:.8mm">Robot</div></div></div>
+<div style="display:flex;gap:6mm;align-items:center;margin-top:3mm">
+ <div><h3 style="margin-top:0">Invent an emotion</h3><p>Colour in the LEDs, and give it a name.</p><div class="name" style="margin:0"><span>Its name:</span></div></div>
+ <span class="g5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+</div>
+<div class="tip warn" style="margin-top:3mm"><b>Watch out:</b> “Angry+” and “Nerdy” do not exist on the micro:bit: it then shows the neutral face.</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>Make your robot talk · 8</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s2">Sheet 6</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">Session 2 · Sheet 6</div><h2>The micro:bit program</h2><div class="name"><span>Name:</span><span>Team:</span></div>
+<div class="tip warn" style="margin-bottom:2mm">The micro:bit needs this program to receive words over Bluetooth. It is the app’s <b class="ltr">makecode.ts</b> file (“Get the code” button).</div>
+<ol class="steps" style="margin-bottom:2mm"><li>Open <b>makecode.microbit.org</b> → New project.</li><li>At the top, switch from Blocks to <b>JavaScript</b>.</li><li>Gear → Extensions → <b>bluetooth</b>.</li><li>Paste the whole <b class="ltr">makecode.ts</b> program.</li><li>Gear → Project Settings → <b>No Pairing Required</b>.</li><li>Download the <b>.hex</b> and drag it onto MICROBIT.</li></ol>
+<h3>The heart of the program: a line arrives…</h3>
+<pre class="code">function handleLine(line: string) {
+    line = line.trim()
+    if (line.length == 0) return
+
+    serial.writeLine(&quot;RX: &quot; + line)
+
+    // EMO: command (UNCHANGED)
+    if (line.indexOf(&quot;EMO:&quot;) == 0) {
+        // keep your exact protocol, but trim spaces after EMO:
+        let emo = line.substr(4).trim()
+        showEmotion(emo)
+        bluetooth.uartWriteLine(&quot;OK &quot; + line)
+        return
+    }
+
+    // Direction from sentence
+    let d = detectDirection(line)
+    if (d.length &gt; 0) {
+        showDirection(d)
+        bluetooth.uartWriteLine(&quot;OK &quot; + line)
+        return
+    }
+
+    // Emotion from sentence
+    let e = detectEmotion(line)
+    if (e.length &gt; 0) showEmotion(e)
+
+    // Fun triggers (bonus)
+    funEffects(line)
+
+    // Always ACK original line
+    bluetooth.uartWriteLine(&quot;OK &quot; + line)
+}</pre>
+<p style="font-size:9pt;color:var(--soft);margin-top:1.5mm">The full program (318 lines) also draws the emotions, the arrows and the fun words.</p>
+<h3 style="margin-top:2mm">Read the code</h3>
+<table><tr><td style="width:62%">What does the micro:bit answer to each line it gets?</td><td class="write" style="height:9mm"></td></tr><tr><td style="width:62%">Which comes first: a direction or an emotion?</td><td class="write" style="height:9mm"></td></tr></table>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>Make your robot talk · 9</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s2">Sheet 7</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">Session 2 · Sheet 7</div><h2>I connect</h2><div class="name"><span>Name:</span><span>Team:</span></div>
+<div style="display:flex;gap:5mm;align-items:flex-start">
+ <div style="flex:1"><img class="cap" src="assets/captures/ble-en.jpg" alt="" style=""></div>
+ <table style="flex:1.1"><tr><td style="width:8mm"><span class="chk"></span></td><td style="font-size:10pt">The micro:bit is on, with the sheet 6 program.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td style="font-size:10pt">In the app, <b>BLE micro:bit</b> card: click <b>Connect</b>.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td style="font-size:10pt">Pick “BBC micro:bit” in the list, then Pair.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td style="font-size:10pt">The light turns to <b>Connected</b>.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td style="font-size:10pt">Type “left” and click Send: an arrow appears!</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td style="font-size:10pt">Click the “Happy” emotion: the micro:bit smiles.</td></tr></table>
+</div>
+<h3>How the words travel</h3>
+<p>The app cuts your sentence into words. Each word goes on <b>its own line</b>, with a number in front: its <b>syllables</b>. The micro:bit answers <b class="ltr">OK</b> + the line it got. Everything shows in the Log.</p>
+<table><tr><th style="width:34%"></th><th>Sent by the app</th><th>micro:bit answer</th></tr>
+<tr><td><b class="ltr">I am happy</b></td><td><span class="ltr" style="display:inline-block"><span class="tok">1_i</span><span class="tok">1_am</span><span class="tok">2_happy</span></span></td><td><span class="ltr" style="display:inline-block"><span class="tok back">OK 1_i</span><span class="tok back">OK 1_am</span><span class="tok back">OK 2_happy</span></span></td></tr></table>
+<h3>Your turn: what will the app send?</h3>
+<table><tr><th style="width:34%"></th><th>Sent by the app</th></tr><tr><td><b class="ltr">hello robot</b></td><td class="write"></td></tr><tr><td><b class="ltr">turn right</b></td><td class="write"></td></tr></table>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>Make your robot talk · 10</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s3">Sheet 8</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--purple)">Session 3 · Sheet 8</div><h2>Magic words</h2><div class="name"><span>Name:</span><span>Team:</span></div>
+<p style="margin-bottom:2mm">The micro:bit looks for these words in every line. Type them in the app, or say them with Listen!</p>
+<div class="grid2" style="gap:4mm"><table class="dense"><tr><th style="width:46%">In French… / or in English</th><th>The micro:bit…</th></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">haut, monte, avance</span><br><span class="kw" style="color:var(--soft)">up, forward</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span>arrow up</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">bas, descend, recule</span><br><span class="kw" style="color:var(--soft)">down, back</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span>arrow down</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">gauche</span><br><span class="kw" style="color:var(--soft)">left</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span>arrow left</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">droite</span><br><span class="kw" style="color:var(--soft)">right</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span>arrow right</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">stop, arrete</span><br><span class="kw" style="color:var(--soft)">stop</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span>a cross</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">tourne</span><br><span class="kw" style="color:var(--soft)">spin</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span style="display:inline-flex;gap:.8mm"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span></span>spins (4 arrows)</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">content, heureux</span><br><span class="kw" style="color:var(--soft)">happy, joy</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>smiles</span></td></tr></table><table class="dense"><tr><th style="width:46%">In French… / or in English</th><th>The micro:bit…</th></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">triste</span><br><span class="kw" style="color:var(--soft)">sad</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span>is sad</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">peur</span><br><span class="kw" style="color:var(--soft)">scared, afraid</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span>is scared</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">fatigue</span><br><span class="kw" style="color:var(--soft)">sleepy, tired</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>is sleepy</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">fete, fiesta, danse</span><br><span class="kw" style="color:var(--soft)">party, dance</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i></span>parties</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">banana</span><br><span class="kw" style="color:var(--soft)">banana</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span>sticks its tongue out and sings</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">boom</span><br><span class="kw" style="color:var(--soft)">boom</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i></span>explodes (checkerboard + low sound)</span></td></tr></table></div>
+<div class="tip warn" style="margin-top:2.5mm"><b>No accents!</b> The app only sends the letters a to z: “fête” arrives in pieces. Type “fete”, “arrete”, “colere”.</div>
+<h3>Mission: the robot show</h3>
+<p>Write 4 lines for your robot. Each line must make the micro:bit move!</p>
+<table><tr><th style="width:8mm"></th><th>Line</th><th style="width:48mm">The micro:bit should…</th></tr><tr><td class="num">1</td><td class="write" style="height:8mm"></td><td></td></tr><tr><td class="num">2</td><td class="write" style="height:8mm"></td><td></td></tr><tr><td class="num">3</td><td class="write" style="height:8mm"></td><td></td></tr></table>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>Make your robot talk · 11</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"></div></div>
+
+<div class="cert">
+ <img src="assets/logo-wdiy.svg" style="height:30mm" alt="">
+ <div class="eyebrow" style="color:var(--soft);margin-top:5mm">Certificate</div>
+ <h2>Robot master</h2>
+ <div class="kid">Make your robot talk · micro:bit workshop</div>
+ <div class="line"></div>
+ <p class="kid" style="max-width:130mm">made a robot talk, listen and change its face, and linked it to a micro:bit over Bluetooth.</p>
+ <div style="display:flex;gap:8mm;align-items:center;margin:5mm 0"><svg style="height:30mm" viewBox="0 0 260 310"><line x1="130" y1="4" x2="130" y2="26" stroke="#94a3b8" stroke-width="6"/><circle cx="130" cy="30" r="12" fill="#f43f5e"/>
+<rect x="8" y="22" width="244" height="284" rx="42" fill="#0f1b2d" stroke="#334155" stroke-width="5"/>
+<line x1="42" y1="56" x2="108" y2="56" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="152" y1="56" x2="218" y2="56" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+<path d="M59.0 87.0 H101.0 A14 14 0 0 1 115.0 101.0 V123.0 A14 14 0 0 1 101.0 137.0 H59.0 A14 14 0 0 1 45.0 123.0 V101.0 A14 14 0 0 1 59.0 87.0 Z" fill="#0b3d24"/><path d="M159.0 87.0 H201.0 A14 14 0 0 1 215.0 101.0 V123.0 A14 14 0 0 1 201.0 137.0 H159.0 A14 14 0 0 1 145.0 123.0 V101.0 A14 14 0 0 1 159.0 87.0 Z" fill="#0b3d24"/><circle cx="80" cy="112" r="13" fill="#22c55e"/><circle cx="180" cy="112" r="13" fill="#22c55e"/>
+<rect x="40" y="166" width="180" height="90" rx="22" fill="#050b16"/><path d="M72 190 Q130 262 188 190 Z" fill="#334155" stroke="#22c55e" stroke-width="4"/><rect x="75" y="272" width="110" height="12" rx="6" fill="#1e293b"/></svg><span class="g5 lit md"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span></div>
+ <div style="display:flex;gap:20mm;margin-top:6mm;font-size:10pt"><div><div class="line" style="width:50mm;height:8mm"></div>Date</div><div><div class="line" style="width:50mm;height:8mm"></div>Signature</div></div>
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>Make your robot talk · 12</span></div>
+</section>
+</body>
+</html>

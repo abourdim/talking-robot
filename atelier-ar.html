@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورشة «اجعل روبوتك يتكلّم» · للطباعة</title>
+<link rel="icon" href="assets/logo-wdiy.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+/* A4 booklet: one .page per sheet. Print from the browser (Ctrl+P), A4, margins "none", background graphics on. */
+@page{size:A4;margin:0}
+:root{
+  --ink:#1d2552; --soft:#5e6a90; --line:#c2e3cf; --sky:#e6f6ec;
+  --orange:#15803d; --blue:#3f6df2; --pink:#e83e8c; --purple:#7c5cff;
+  --green:#22c55e; --yellow:#facc15; --red:#ef4444; --case:#1f2440; --app:#0b1226;
+  --kid:"Baloo Bhaijaan 2","Comic Sans MS",system-ui,sans-serif; --ui:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{background:#8a93ad}
+body{margin:0;color:var(--ink);font:500 11.5pt/1.45 var(--ui);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:10mm auto;background:#fff;position:relative;overflow:hidden;padding:16mm 16mm 18mm;box-shadow:0 6px 30px rgba(0,0,0,.25);display:flex;flex-direction:column}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;break-after:page}.noprint{display:none!important}}
+.noprint{position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:8px}
+.noprint a,.noprint button{font:700 14px var(--ui);background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;text-decoration:none}
+.noprint button{background:var(--orange)}
+
+/* page frame */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6mm}
+.top img{height:13mm}
+.tag{font:800 8.5pt var(--ui);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--orange);padding:1.4mm 3.4mm;border-radius:99px}
+.tag.blue{background:var(--blue)} .tag.s1{background:#16a34a} .tag.s2{background:var(--blue)} .tag.s3{background:var(--purple)}
+.foot{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font:500 8.5pt var(--ui);color:var(--soft);border-top:1px solid var(--line);padding-top:2mm}
+h1,h2,h3{font-family:var(--kid);line-height:1.05;margin:0}
+h2{font-size:26pt;font-weight:800}
+h3{font-size:14pt;font-weight:800;margin:5mm 0 2mm}
+.eyebrow{font:800 9pt var(--ui);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1mm}
+p{margin:0 0 2.5mm}
+.name{display:flex;gap:6mm;font:700 11pt var(--kid);margin:3mm 0 4mm}
+.name span{flex:1;border-bottom:1.5px dashed var(--soft);padding-bottom:1mm}
+.box{border:2px solid var(--line);border-radius:5mm;padding:4mm 5mm}
+.tip{background:var(--sky);border-radius:4mm;padding:3mm 4.5mm;font-size:10.5pt}
+.tip b{color:var(--orange)}
+.warn{background:#fdf2e3;border-inline-start:5px solid #d97706}
+.warn b{color:#b45309}
+.xp{background:#f1edff;border-inline-start:5px solid var(--purple)}
+.xp b{color:#5b3fd6}
+.kid{font-family:var(--kid);font-size:13.5pt;font-weight:600;line-height:1.3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+table{border-collapse:collapse;width:100%}
+th,td{border:1.5px solid var(--line);padding:2.2mm 3mm;text-align:start;vertical-align:top}
+th{background:var(--sky);font:800 10pt var(--ui)}
+.write{height:11mm}
+.num{font:800 10pt var(--mono)}
+.mono{font-family:var(--mono);font-variant-ligatures:none}
+.chk{display:inline-block;width:5mm;height:5mm;border:2px solid var(--ink);border-radius:1.2mm;vertical-align:-1mm;margin-inline-end:2mm}
+.emoji{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;line-height:1}
+ul{margin:0 0 2mm;padding-inline-start:5mm} li{margin:.6mm 0}
+/* denser pages (guide) */
+.dense{font-size:10pt;line-height:1.38}
+.dense h3{margin:3.5mm 0 1.5mm}
+.dense th,.dense td{padding:1.4mm 2.4mm}
+.dense .tip{padding:2.4mm 3.5mm;font-size:9.5pt}
+.dense .num{white-space:nowrap}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 5mm;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;margin:0;padding-inline-start:7mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:5mm;height:5mm;border-radius:50%;background:var(--purple);color:#fff;font:800 8pt/5mm var(--ui);text-align:center}
+
+/* the 5x5 LED screen, to colour in or printed lit */
+.g5{display:inline-grid;grid-template-columns:repeat(5,6.4mm);gap:1.4mm;background:var(--case);padding:2.6mm;border-radius:3mm;direction:ltr}
+.g5 i{width:6.4mm;height:6.4mm;border-radius:1mm;background:#fff;display:block}
+.g5.lit i{background:#4a2323}
+.g5.lit i.on{background:#ff3b30}
+.g5.md{grid-template-columns:repeat(5,5mm);gap:1.2mm;padding:2mm}
+.g5.md i{width:5mm;height:5mm}
+.g5.sm{grid-template-columns:repeat(5,4mm);gap:1mm;padding:1.8mm}
+.g5.sm i{width:4mm;height:4mm}
+/* app buttons, as they look in the Playground */
+.ab{display:inline-block;font:800 9.5pt var(--ui);color:#fff;background:var(--app);border-radius:2mm;padding:.8mm 2.6mm;white-space:nowrap}
+.ab.go{background:var(--green);color:#04210f}
+.chart{border-radius:3mm;background:var(--app);height:34mm;position:relative;overflow:hidden}
+.chart::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 6.5mm,#1e293b 6.5mm 6.8mm)}
+/* maze for the gamepad */
+.maze{display:inline-grid;grid-template-columns:repeat(6,12mm);border:2.5px solid var(--ink);direction:ltr}
+.maze i{width:12mm;height:12mm;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16pt}
+.maze i.w{background:#c9cbd8}
+
+/* cover */
+.cover{background:linear-gradient(180deg,var(--sky),#fff 70%)}
+.cover h1{font-size:44pt;font-weight:800;line-height:.95;margin:2mm 0 3mm}
+.cover .box{font-size:10pt;padding:3mm 4.5mm}
+.badges{display:flex;gap:2mm;flex-wrap:wrap;margin:3mm 0 4mm}
+.badges span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:1mm 3mm;font:700 9pt var(--ui)}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:3mm;align-items:baseline;border-bottom:1px dotted var(--line);padding:.35mm 0}
+.toc li b{font-family:var(--kid);font-size:10.5pt}
+.toc li span{margin-inline-start:auto;color:var(--soft);font-size:9pt}
+.toc li.s{border:0;padding-top:1.2mm;font:800 8.5pt var(--ui);letter-spacing:.08em;text-transform:uppercase}
+
+/* certificate */
+.cert{border:3mm solid var(--orange);border-radius:8mm;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10mm;background:radial-gradient(circle at 50% 30%,#fff,var(--sky))}
+.cert h2{font-size:40pt;color:var(--orange)}
+.cert .line{width:70%;border-bottom:2px dashed var(--soft);height:14mm;margin:4mm auto}
+
+/* ---- Talking Robot additions ---- */
+.cover{background:linear-gradient(180deg,#dcf4e4,#fff 70%)}
+.cover h1 span{color:var(--orange)}
+.shot{position:relative;border:1.2mm solid var(--ink);border-radius:3mm;overflow:hidden;background:#020617}
+.shot img{display:block;width:100%}
+.mk{position:absolute;border:.8mm solid #facc15;border-radius:1.6mm;box-shadow:0 0 0 .5mm var(--ink)}
+.nb{position:absolute;width:7mm;height:7mm;border-radius:50%;background:#facc15;border:.6mm solid var(--ink);font:800 10pt/5.6mm var(--ui);text-align:center;color:var(--ink)}
+.nbi{display:inline-block;width:6mm;height:6mm;border-radius:50%;background:#facc15;border:.5mm solid var(--ink);font:800 9pt/4.9mm var(--ui);text-align:center;margin-inline-end:2mm;vertical-align:middle}
+.cap{border-radius:2.5mm;display:block;width:100%;border:.6mm solid var(--ink)}
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.faces div{text-align:center}
+.faces img{width:100%;border-radius:2.5mm;display:block}
+.faces span{display:block;border-bottom:1.5px dashed var(--soft);height:8mm;margin-top:1mm}
+.g5.ss{grid-template-columns:repeat(5,2.4mm);gap:.5mm;padding:1mm;border-radius:1.2mm}
+.g5.ss i{width:2.4mm;height:2.4mm;border-radius:.4mm}
+.g5.xxs{grid-template-columns:repeat(5,1.2mm);gap:.3mm;padding:.6mm;border-radius:.8mm}
+.g5.xxs i{width:1.2mm;height:1.2mm;border-radius:.2mm}
+.g5.xs{grid-template-columns:repeat(5,1.6mm);gap:.4mm;padding:.8mm;border-radius:1mm}
+.g5.xs i{width:1.6mm;height:1.6mm;border-radius:.3mm}
+.code{flex:none;column-count:2;column-gap:6mm;column-rule:1px solid #334;font:600 7.2pt/1.34 var(--mono);background:#0b1226;color:#e2e8f0;border-radius:3mm;padding:3mm 4mm;white-space:pre;direction:ltr;text-align:left;margin:0;overflow:hidden}
+.tok{font:700 9.5pt var(--mono);direction:ltr;unicode-bidi:isolate;background:#eef2ff;border:1px solid #c7d2fe;border-radius:1.5mm;padding:.3mm 1.6mm;display:inline-block;margin:.5mm}
+.tok.back{background:#dcfce7;border-color:#86efac}
+.cert{background:radial-gradient(circle at 50% 30%,#fff,#dcf4e4)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.kw{font:700 8.2pt var(--mono);direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<div class="noprint"><a href="./">التطبيق</a><button onclick="print()">طباعة</button></div>
+<section class="page cover">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag ">ورشة للطباعة</span></div></div>
+
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6mm">
+ <div style="flex:1">
+  <div class="eyebrow" style="color:var(--orange)">ورشة micro:bit V2 · مع تطبيق الروبوت المتحدث</div>
+  <h1>اجعل روبوتك<br><span>يتكلّم!</span></h1>
+  <p class="kid">روبوت يتكلّم، ويستمع، ويغيّر وجهه… ويتحكّم في micro:bit. يكتشف الأطفال تحويل النص إلى كلام، والتعرّف على الصوت، والبلوتوث، وهم يلعبون.</p>
+  <div class="badges"><span>8–14 سنة</span><span>3 حصص من ساعة</span><span>2–3 أطفال لكل حاسوب</span><span>بلا تركيب</span></div>
+ </div>
+ <div style="display:flex;flex-direction:column;align-items:center;gap:4mm;padding-top:2mm"><svg style="height:44mm" viewBox="0 0 260 310"><line x1="130" y1="4" x2="130" y2="26" stroke="#94a3b8" stroke-width="6"/><circle cx="130" cy="30" r="12" fill="#f43f5e"/>
+<rect x="8" y="22" width="244" height="284" rx="42" fill="#0f1b2d" stroke="#334155" stroke-width="5"/>
+<line x1="42" y1="56" x2="108" y2="56" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="152" y1="56" x2="218" y2="56" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+<path d="M59.0 87.0 H101.0 A14 14 0 0 1 115.0 101.0 V123.0 A14 14 0 0 1 101.0 137.0 H59.0 A14 14 0 0 1 45.0 123.0 V101.0 A14 14 0 0 1 59.0 87.0 Z" fill="#0b3d24"/><path d="M159.0 87.0 H201.0 A14 14 0 0 1 215.0 101.0 V123.0 A14 14 0 0 1 201.0 137.0 H159.0 A14 14 0 0 1 145.0 123.0 V101.0 A14 14 0 0 1 159.0 87.0 Z" fill="#0b3d24"/><circle cx="80" cy="112" r="13" fill="#22c55e"/><circle cx="180" cy="112" r="13" fill="#22c55e"/>
+<rect x="40" y="166" width="180" height="90" rx="22" fill="#050b16"/><path d="M72 190 Q130 262 188 190 Z" fill="#334155" stroke="#22c55e" stroke-width="4"/><rect x="75" y="272" width="110" height="12" rx="6" fill="#1e293b"/></svg><div style="display:flex;gap:3mm;align-items:center"><span class="g5 lit md"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><img src="assets/robot-wow.svg" style="height:16mm" alt=""></div></div>
+</div>
+<div class="grid2">
+ <div class="box"><h3 style="margin-top:0">سيتعلّم الأطفال</h3><ul><li>أن الحاسوب يستطيع <b>قراءة نص</b> بصوت عالٍ؛</li><li>أنه يستطيع <b>الاستماع</b> وكتابة ما نقول؛</li><li>ضبط صوت: <b>اللغة، السرعة، النبرة</b>؛</li><li>وضع <b>برنامج</b> على micro:bit؛</li><li>كيف تسافر <b>الكلمات</b> بالبلوتوث إلى اللوحة.</li></ul></div>
+ <div class="box"><h3 style="margin-top:0">في هذا الكتيّب</h3><ul class="toc"><li><b>دليل المنشّط</b><span>p. 2</span></li><li><b>الحصص والإجابات</b><span>p. 3</span></li><li class="s">الحصة 1 · الكلام والاستماع</li><li><b>1 · اكتشف التطبيق</b><span>p. 4</span></li><li><b>2 · أجعل الروبوت يتكلّم</b><span>p. 5</span></li><li><b>3 · الأصوات</b><span>p. 6</span></li><li><b>4 · الروبوت يستمع</b><span>p. 7</span></li><li class="s">الحصة 2 · المشاعر و micro:bit</li><li><b>5 · المشاعر</b><span>p. 8</span></li><li><b>6 · البرنامج</b><span>p. 9</span></li><li><b>7 · أتّصل</b><span>p. 10</span></li><li class="s">الحصة 3 · الكلمات السحرية</li><li><b>8 · الكلمات السحرية</b><span>p. 11</span></li><li><b>الشهادة</b><span>p. 12</span></li></ul></div>
+</div>
+<div style="margin-top:auto;display:flex;gap:5mm;align-items:center" class="box">
+ <img src="share/qr-app.svg" style="height:22mm" alt="">
+ <div style="font-size:10pt;flex:1"><p><b>التطبيق:</b> <span class="ltr">abourdim.github.io/talking-robot</span></p><p style="margin:0"><b>فيديو الأطفال:</b> <span class="ltr">abourdim.github.io/talking-robot/videos/kids-ar.mp4</span></p></div>
+ <img src="share/qr-vid-ar.svg" style="height:22mm" alt="">
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>اجعل روبوتك يتكلّم · ص 1</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag blue">للمنشّط</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">التحضير</div><h2>دليل المنشّط</h2>
+<div class="dense">
+<h3>الأدوات، لكل مجموعة</h3>
+<table><tr><th>ماذا</th><th>تفاصيل</th></tr><tr><td><b>حاسوب</b></td><td>Chrome أو Edge، على Windows أو Mac أو Chromebook. البلوتوث مفعّل. مكبّرات صوت أو سمّاعة.</td></tr><tr><td><b>ميكروفون</b></td><td>ميكروفون الحاسوب يكفي. سمّاعة بميكروفون تساعد في قاعة صاخبة.</td></tr><tr><td><b>1 micro:bit V2</b></td><td>للحصة 2: يعرض المشاعر والأسهم ويعزف نغمات.</td></tr><tr><td><b>كابل USB + بطاريات</b></td><td>الكابل لإرسال البرنامج؛ بطاريتان AAA بعد ذلك.</td></tr><tr><td><b>هذا الكتيّب</b></td><td>بطاقة لكل طفل، وأقلام.</td></tr></table>
+<h3>قبل الورشة (20 دقيقة)</h3>
+<ol class="steps"><li>افتح <b class="ltr">abourdim.github.io/talking-robot</b> في Chrome أو Edge (عنوان <b>https</b>، وإلا فلن يعمل الميكروفون).</li><li>اختر لغة التطبيق بالأعلام في الأعلى.</li><li>اضغط تحدّث: يجب أن يتكلّم الروبوت. وإلا فثبّت صوتاً في إعدادات الحاسوب.</li><li>اضغط استمع واسمح بالميكروفون.</li><li>افتح <b>makecode.microbit.org</b>، مشروع جديد، ثم JavaScript.</li><li>الإضافات ← أضف <b>bluetooth</b> (اقبل إزالة «radio»).</li><li>الصق برنامج <b class="ltr">makecode.ts</b> (البطاقة 6)، ثم إعدادات المشروع ← «No Pairing Required».</li><li>نزّل ملف <b>.hex</b> واسحبه إلى MICROBIT، ثم جرّب: اتصال ← اكتب «left».</li></ol>
+<h3>حلول سريعة</h3>
+<table><tr><th>المشكلة</th><th>الحل</th></tr><tr><td>الروبوت لا يتكلّم</td><td>ارفع الصوت. افتح الصوت واللغة واختر صوتاً آخر. في Windows: الإعدادات ← الوقت واللغة ← الكلام، أضف صوتاً.</td></tr><tr><td>«استمع» لا يفعل شيئاً</td><td>Chrome أو Edge فقط، وصفحة https. اسمح بالميكروفون (الأيقونة يسار العنوان).</td></tr><tr><td>اتصال لا يجد أي لوحة</td><td>Chrome أو Edge (ليس Safari ولا iPhone)، البلوتوث مفعّل، واللوحة عليها برنامج البطاقة 6.</td></tr><tr><td>micro:bit لا يتفاعل مع كلمة</td><td>الكلمة يجب أن تكون بحروف لاتينية دون نبرات: التطبيق لا يرسل إلا الحروف من a إلى z.</td></tr></table>
+<div class="tip warn" style="margin-top:3mm"><b>معلومة مهمّة:</b> الكلام والاستماع يعملان بكل لغات التطبيق، ومنها العربية. لكن micro:bit لا يفهم إلا كلمات بالحروف اللاتينية، بالإنجليزية أو الفرنسية.</div>
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>اجعل روبوتك يتكلّم · ص 2</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag blue">للمنشّط</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">التحضير</div><h2>الحصص الثلاث</h2>
+<div class="dense">
+<h3>الحصة 1 · الكلام والاستماع (ساعة)</h3><table><tr><td class="num" style="width:16mm">0:00</td><td>فيديو الأطفال (دقيقتان). من تكلّم يوماً مع مساعد صوتي؟</td></tr><tr><td class="num" style="width:16mm">0:10</td><td>البطاقة 1: نكتشف التطبيق وأجزاءه الخمسة.</td></tr><tr><td class="num" style="width:16mm">0:20</td><td>البطاقة 2: نجعل الروبوت يتكلّم. البطاقة 3: نغيّر صوته.</td></tr><tr><td class="num" style="width:16mm">0:45</td><td>البطاقة 4: الروبوت يستمع. نقارن ما نقوله بما يكتبه.</td></tr></table><h3>الحصة 2 · المشاعر و micro:bit (ساعة)</h3><table><tr><td class="num" style="width:16mm">0:00</td><td>البطاقة 5: مشاعر الروبوت ومشاعر micro:bit.</td></tr><tr><td class="num" style="width:16mm">0:20</td><td>البطاقة 6: البرنامج (موجود على اللوحة إن وضعه المنشّط).</td></tr><tr><td class="num" style="width:16mm">0:35</td><td>البطاقة 7: نتّصل، ونرى الكلمات تذهب وتعود.</td></tr></table><h3>الحصة 3 · الكلمات السحرية (ساعة)</h3><table><tr><td class="num" style="width:16mm">0:00</td><td>البطاقة 8: نجرّب الكلمات السحرية، كتابةً ثم بالصوت.</td></tr><tr><td class="num" style="width:16mm">0:30</td><td>العرض: كل فريق يكتب 4 جمل لروبوته.</td></tr><tr><td class="num" style="width:16mm">0:50</td><td>الشهادات.</td></tr></table>
+<h3>إجابات البطاقة 5</h3>
+<div class="faces" style="grid-template-columns:repeat(8,1fr);gap:2mm"><div><img src="assets/captures/emo-happy.jpg" alt=""><b style="font-size:8.5pt">سعيد</b></div><div><img src="assets/captures/emo-sad.jpg" alt=""><b style="font-size:8.5pt">حزين</b></div><div><img src="assets/captures/emo-angry.jpg" alt=""><b style="font-size:8.5pt">غاضب</b></div><div><img src="assets/captures/emo-surprised.jpg" alt=""><b style="font-size:8.5pt">مندهش</b></div><div><img src="assets/captures/emo-sleepy.jpg" alt=""><b style="font-size:8.5pt">نعسان</b></div><div><img src="assets/captures/emo-silly.jpg" alt=""><b style="font-size:8.5pt">مرح</b></div><div><img src="assets/captures/emo-robot.jpg" alt=""><b style="font-size:8.5pt">روبوت</b></div><div><img src="assets/captures/emo-nerdy.jpg" alt=""><b style="font-size:8.5pt">مهووس</b></div></div>
+<p style="font-size:9pt;color:var(--soft);margin-top:1.5mm">الأسماء هي أسماء أزرار التطبيق.</p>
+<h3>بطاقة 7</h3>
+<p><span class="ltr" style="display:inline-block"><b>hello robot</b> → <span class=tok>2_hello</span> <span class=tok>2_robot</span></span><br><span class="ltr" style="display:inline-block"><b>turn right</b> → <span class=tok>1_turn</span> <span class=tok>1_right</span></span><br></p>
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>اجعل روبوتك يتكلّم · ص 3</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s1">بطاقة 1</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:#16a34a">الحصة 1 · البطاقة 1</div><h2>اكتشف التطبيق</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<p class="kid">هذا تطبيق الروبوت المتحدث. ابحث عن كل جزء في شاشتك، وضع علامة.</p>
+<div class="shot"><img src="assets/captures/app-ar.jpg" alt=""><div class="mk" style="left:51.04166666666667%;top:16.11111111111111%;width:39.72222222222222%;height:14.666666666666666%"></div><div class="nb" style="left:calc(90.7638888888889% - 3.5mm);top:calc(16.11111111111111% - 3.5mm)">1</div><div class="mk" style="left:66.38888888888889%;top:29.444444444444446%;width:24.375%;height:6.222222222222222%"></div><div class="nb" style="left:calc(90.7638888888889% - 3.5mm);top:calc(29.444444444444446% - 3.5mm)">2</div><div class="mk" style="left:50.0%;top:39.77777777777778%;width:41.80555555555556%;height:18.555555555555557%"></div><div class="nb" style="left:calc(91.80555555555556% - 3.5mm);top:calc(39.77777777777778% - 3.5mm)">3</div><div class="mk" style="left:19.375%;top:12.444444444444445%;width:18.88888888888889%;height:34.66666666666667%"></div><div class="nb" style="left:calc(38.26388888888889% - 3.5mm);top:calc(12.444444444444445% - 3.5mm)">4</div><div class="mk" style="left:9.51388888888889%;top:47.77777777777778%;width:38.611111111111114%;height:12.333333333333334%"></div><div class="nb" style="left:calc(48.125% - 3.5mm);top:calc(47.77777777777778% - 3.5mm)">5</div></div>
+<table style="margin-top:3mm"><tr><td style="width:9mm"><span class="chk"></span></td><td style="width:38mm"><span class="nbi">1</span><b>النص</b></td><td>هنا تكتب ما سيقوله الروبوت.</td></tr><tr><td style="width:9mm"><span class="chk"></span></td><td style="width:38mm"><span class="nbi">2</span><b>الأزرار</b></td><td>تحدّث، إيقاف، استمع، مسح.</td></tr><tr><td style="width:9mm"><span class="chk"></span></td><td style="width:38mm"><span class="nbi">3</span><b>البلوتوث</b></td><td>لربط التطبيق بـ micro:bit.</td></tr><tr><td style="width:9mm"><span class="chk"></span></td><td style="width:38mm"><span class="nbi">4</span><b>الوجه</b></td><td>عيناه تتبعان الفأرة، وفمه يتحرّك حين يتكلّم.</td></tr><tr><td style="width:9mm"><span class="chk"></span></td><td style="width:38mm"><span class="nbi">5</span><b>المشاعر</b></td><td>نقرة واحدة، فيتغيّر وجه الروبوت.</td></tr></table>
+<div class="tip" style="margin-top:3mm"><b>وأيضاً، في الأسفل :</b> <b>الخيارات</b> (التحدّث بعد الاستماع، الاستماع المستمر…)، و<b>الصوت واللغة</b>، و<b>السجل</b>: يدوّن كل ما يفعله التطبيق.</div>
+<h3>أسئلة</h3>
+<table><tr><td style="width:62%">كم شعوراً عند الروبوت؟</td><td class="write" style="height:9mm"></td></tr><tr><td style="width:62%">أيّ زر يُسكت الروبوت؟</td><td class="write" style="height:9mm"></td></tr><tr><td style="width:62%">لماذا الأعلام في الأعلى؟</td><td class="write" style="height:9mm"></td></tr></table>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>اجعل روبوتك يتكلّم · ص 4</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s1">بطاقة 2</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:#16a34a">الحصة 1 · البطاقة 2</div><h2>أجعل الروبوت يتكلّم</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<div style="display:flex;gap:5mm;align-items:center">
+ <div style="flex:1.2"><img class="cap" src="assets/captures/talk-ar.jpg" alt="" style=""></div>
+ <ol class="steps" style="flex:1;grid-template-columns:1fr;gap:2mm"><li>اضغط في خانة النص وامسح النص.</li><li>اكتب جملة.</li><li>اضغط <b>تحدّث</b> (أو Ctrl + Enter).</li><li>انظر إلى فم الروبوت!</li></ol>
+</div>
+<h3>اجعله يقول هذه الجمل</h3>
+<table><tr><th>الجملة</th><th style="width:30mm">هل قالها جيداً؟</th></tr><tr><td><b>مرحبا، اسمي روبو!</b></td><td><span class="chk"></span></td></tr><tr><td><b>خيط حرير على حائط خليل.</b></td><td><span class="chk"></span></td></tr><tr><td><b>1 2 3 4 5 6 7 8 9 10</b></td><td><span class="chk"></span></td></tr><tr><td><b>ها ها ها! هي هي هي!</b></td><td><span class="chk"></span></td></tr><tr><td><b>micro:bit</b></td><td><span class="chk"></span></td></tr></table>
+<h3>جملتي للروبوت</h3>
+<div class="box" style="height:22mm;display:flex;align-items:flex-end;justify-content:flex-end"><svg style="height:16mm" viewBox="0 0 260 310"><line x1="130" y1="4" x2="130" y2="26" stroke="#94a3b8" stroke-width="6"/><circle cx="130" cy="30" r="12" fill="#f43f5e"/>
+<rect x="8" y="22" width="244" height="284" rx="42" fill="#0f1b2d" stroke="#334155" stroke-width="5"/>
+<line x1="42" y1="44" x2="108" y2="44" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="152" y1="44" x2="218" y2="44" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+<path d="M59.0 81.0 H101.0 A14 14 0 0 1 115.0 95.0 V129.0 A14 14 0 0 1 101.0 143.0 H59.0 A14 14 0 0 1 45.0 129.0 V95.0 A14 14 0 0 1 59.0 81.0 Z" fill="#0b3d24"/><path d="M159.0 81.0 H201.0 A14 14 0 0 1 215.0 95.0 V129.0 A14 14 0 0 1 201.0 143.0 H159.0 A14 14 0 0 1 145.0 129.0 V95.0 A14 14 0 0 1 159.0 81.0 Z" fill="#0b3d24"/><circle cx="80" cy="112" r="13" fill="#22c55e"/><circle cx="180" cy="112" r="13" fill="#22c55e"/>
+<rect x="40" y="166" width="180" height="90" rx="22" fill="#050b16"/><path d="M130.0 183.0 H130.0 A23 23 0 0 1 153.0 206.0 V216.0 A23 23 0 0 1 130.0 239.0 H130.0 A23 23 0 0 1 107.0 216.0 V206.0 A23 23 0 0 1 130.0 183.0 Z" fill="#334155" stroke="#22c55e" stroke-width="4"/><rect x="75" y="272" width="110" height="12" rx="6" fill="#1e293b"/></svg></div>
+<div class="tip" style="margin-top:3mm"><b>هل تعلم؟</b> الروبوت لا «يفهم» ما يقرأ: الحاسوب يحوّل الحروف إلى أصوات. يسمّى هذا <b>تحويل النص إلى كلام</b>.</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>اجعل روبوتك يتكلّم · ص 5</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s1">بطاقة 3</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:#16a34a">الحصة 1 · البطاقة 3</div><h2>الأصوات</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<div style="display:flex;gap:5mm;align-items:center">
+ <div style="flex:1"><img class="cap" src="assets/captures/voice-ar.jpg" alt="" style=""></div>
+ <p class="kid" style="flex:1">افتح <b>الصوت واللغة</b>. تستطيع اختيار اللغة، والصوت، و<b>السرعة</b>، و<b>النبرة</b> (غليظة أو رفيعة).</p>
+</div>
+<h3>الأصوات</h3>
+<table class="dense"><tr><th>السرعة</th><th>النبرة</th><th>الصوت يشبه…</th></tr><tr><td>بطيئة</td><td>غليظة</td><td class="write" style="height:8mm"></td></tr><tr><td>سريعة</td><td>رفيعة</td><td class="write" style="height:8mm"></td></tr><tr><td>عادية</td><td>عادية</td><td class="write" style="height:8mm"></td></tr><tr><td>سريعة جداً</td><td>غليظة جداً</td><td class="write" style="height:8mm"></td></tr></table>
+<h3>اختيار الممثّلين</h3>
+<p>جد الإعدادات لكل شخصية، واكتبها.</p>
+<table class="dense"><tr><th>الشخصية</th><th>السرعة</th><th>النبرة</th></tr><tr><td><b>عملاق</b></td><td class="write" style="height:8mm"></td><td></td></tr><tr><td><b>فأر</b></td><td class="write" style="height:8mm"></td><td></td></tr><tr><td><b>روبوت متعب</b></td><td class="write" style="height:8mm"></td><td></td></tr><tr><td><b>مذيع تلفزيون</b></td><td class="write" style="height:8mm"></td><td></td></tr></table>
+<div class="tip" style="margin-top:3mm"><b>نصيحة:</b> الأصوات تأتي من الحاسوب. حاسوب آخر سيكون له أصوات أخرى! اختر لغة <b>العربية</b> لقراءة نص عربي.</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>اجعل روبوتك يتكلّم · ص 6</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s1">بطاقة 4</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:#16a34a">الحصة 1 · البطاقة 4</div><h2>الروبوت يستمع</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<ol class="steps" style="margin-bottom:3mm"><li>اضغط <b>استمع</b>.</li><li>في المرة الأولى، اسمح بالميكروفون.</li><li>تكلّم بوضوح، قرب الميكروفون.</li><li>يكتب الروبوت جملتك… ثم يعيدها!</li></ol>
+<h3>الخيارات التي تغيّر كل شيء</h3>
+<div style="display:flex;gap:5mm;align-items:flex-start">
+ <div style="flex:1"><img class="cap" src="assets/captures/options-ar.jpg" alt="" style="max-height:62mm;object-fit:cover;object-position:top"></div>
+ <table style="flex:1.2"><tr><th>الخيار</th><th>ماذا يفعل</th></tr><tr><td><b>التحدث تلقائياً بعد الاستماع</b></td><td>يعيد الروبوت ما سمعه.</td></tr><tr><td><b>استماع مستمر</b></td><td>يستمع دون توقّف، بلا يدين.</td></tr><tr><td><b>الإرسال التلقائي إلى micro:bit</b></td><td>كل كلمة يسمعها تذهب إلى اللوحة (البطاقة 7).</td></tr></table>
+</div>
+<h3>الروبوت يستمع</h3>
+<table><tr><th>ما قلته</th><th>ما كتبه الروبوت</th><th style="width:20mm">متطابق؟</th></tr><tr><td class="write"></td><td></td><td></td></tr><tr><td class="write"></td><td></td><td></td></tr><tr><td class="write"></td><td></td><td></td></tr><tr><td class="write"></td><td></td><td></td></tr></table>
+<div class="tip" style="margin-top:3mm"><b>هل تعلم؟</b> كتابة ما نقوله تسمّى <b>التعرّف على الكلام</b>. يخطئ أكثر في الضجيج، أو حين نتكلّم بسرعة، أو إذا كانت اللغة المختارة خاطئة.</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>اجعل روبوتك يتكلّم · ص 7</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s2">بطاقة 5</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">الحصة 2 · البطاقة 5</div><h2>المشاعر</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<p class="kid">اضغط على كل شعور في التطبيق. ثم اكتب اسمه تحت الوجه المناسب.</p>
+<div class="faces" style="grid-template-columns:repeat(8,1fr);gap:2mm"><div><img src="assets/captures/emo-sad.jpg" alt=""><span></span></div><div><img src="assets/captures/emo-happy.jpg" alt=""><span></span></div><div><img src="assets/captures/emo-sleepy.jpg" alt=""><span></span></div><div><img src="assets/captures/emo-nerdy.jpg" alt=""><span></span></div><div><img src="assets/captures/emo-angry.jpg" alt=""><span></span></div><div><img src="assets/captures/emo-robot.jpg" alt=""><span></span></div><div><img src="assets/captures/emo-surprised.jpg" alt=""><span></span></div><div><img src="assets/captures/emo-silly.jpg" alt=""><span></span></div></div>
+<h3>وعلى micro:bit؟</h3>
+<p>حين يكون micro:bit متّصلاً (البطاقة 7)، النقر على شعور يرسل له <span class="ltr mono">EMO:happy</span>، <span class="ltr mono">EMO:sad</span>… فيرسم نفس الوجه:</p>
+<div style="display:flex;flex-wrap:wrap;gap:2mm 3mm;justify-content:center"><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><div style="font-size:8pt;margin-top:.8mm">عادي</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><div style="font-size:8pt;margin-top:.8mm">سعيد</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span><div style="font-size:8pt;margin-top:.8mm">حزين</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span><div style="font-size:8pt;margin-top:.8mm">غاضب</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><div style="font-size:8pt;margin-top:.8mm">مندهش</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><div style="font-size:8pt;margin-top:.8mm">نعسان</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span><div style="font-size:8pt;margin-top:.8mm">مرح</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span><div style="font-size:8pt;margin-top:.8mm">خائف</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><div style="font-size:8pt;margin-top:.8mm">يضحك</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i></span><div style="font-size:8pt;margin-top:.8mm">احتفال</div></div><div style="text-align:center;width:20mm"><span class="g5 lit ss"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><div style="font-size:8pt;margin-top:.8mm">روبوت</div></div></div>
+<div style="display:flex;gap:6mm;align-items:center;margin-top:3mm">
+ <div><h3 style="margin-top:0">اخترع شعوراً</h3><p>لوّن المصابيح، وأعطه اسماً.</p><div class="name" style="margin:0"><span>اسمه:</span></div></div>
+ <span class="g5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+</div>
+<div class="tip warn" style="margin-top:3mm"><b>انتبه:</b> «غاضب جداً» و«مهووس» غير موجودين على micro:bit: فيعرض الوجه العادي.</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>اجعل روبوتك يتكلّم · ص 8</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s2">بطاقة 6</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">الحصة 2 · البطاقة 6</div><h2>برنامج micro:bit</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<div class="tip warn" style="margin-bottom:2mm">يحتاج micro:bit هذا البرنامج ليستقبل الكلمات بالبلوتوث. إنه ملف <b class="ltr">makecode.ts</b> في التطبيق (زر «احصل على الكود»).</div>
+<ol class="steps" style="margin-bottom:2mm"><li>افتح <b>makecode.microbit.org</b> ← مشروع جديد.</li><li>في الأعلى، انتقل من Blocks إلى <b>JavaScript</b>.</li><li>الترس ← Extensions ← <b>bluetooth</b>.</li><li>الصق برنامج <b class="ltr">makecode.ts</b> كاملاً.</li><li>الترس ← Project Settings ← <b>No Pairing Required</b>.</li><li>نزّل ملف <b>.hex</b> واسحبه إلى MICROBIT.</li></ol>
+<h3>قلب البرنامج: يصل سطر…</h3>
+<pre class="code">function handleLine(line: string) {
+    line = line.trim()
+    if (line.length == 0) return
+
+    serial.writeLine(&quot;RX: &quot; + line)
+
+    // EMO: command (UNCHANGED)
+    if (line.indexOf(&quot;EMO:&quot;) == 0) {
+        // keep your exact protocol, but trim spaces after EMO:
+        let emo = line.substr(4).trim()
+        showEmotion(emo)
+        bluetooth.uartWriteLine(&quot;OK &quot; + line)
+        return
+    }
+
+    // Direction from sentence
+    let d = detectDirection(line)
+    if (d.length &gt; 0) {
+        showDirection(d)
+        bluetooth.uartWriteLine(&quot;OK &quot; + line)
+        return
+    }
+
+    // Emotion from sentence
+    let e = detectEmotion(line)
+    if (e.length &gt; 0) showEmotion(e)
+
+    // Fun triggers (bonus)
+    funEffects(line)
+
+    // Always ACK original line
+    bluetooth.uartWriteLine(&quot;OK &quot; + line)
+}</pre>
+<p style="font-size:9pt;color:var(--soft);margin-top:1.5mm">البرنامج الكامل (318 سطراً) يرسم أيضاً المشاعر والأسهم والكلمات المضحكة.</p>
+<h3 style="margin-top:2mm">اقرأ الكود</h3>
+<table><tr><td style="width:62%">بماذا يجيب micro:bit على كل سطر يصله؟</td><td class="write" style="height:9mm"></td></tr><tr><td style="width:62%">أيّهما أولاً: الاتجاه أم الشعور؟</td><td class="write" style="height:9mm"></td></tr></table>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>اجعل روبوتك يتكلّم · ص 9</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s2">بطاقة 7</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">الحصة 2 · البطاقة 7</div><h2>أتّصل</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<div style="display:flex;gap:5mm;align-items:flex-start">
+ <div style="flex:1"><img class="cap" src="assets/captures/ble-ar.jpg" alt="" style=""></div>
+ <table style="flex:1.1"><tr><td style="width:8mm"><span class="chk"></span></td><td style="font-size:10pt">micro:bit مشغّل، وعليه برنامج البطاقة 6.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td style="font-size:10pt">في التطبيق، بطاقة <b>بلوتوث المايكروبيت</b>: اضغط <b>اتصال</b>.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td style="font-size:10pt">اختر «BBC micro:bit» من القائمة، ثم إقران.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td style="font-size:10pt">يصبح المؤشّر <b>متصل</b>.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td style="font-size:10pt">اكتب «left» واضغط إرسال: يظهر سهم!</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td style="font-size:10pt">اضغط شعور «سعيد»: يبتسم micro:bit.</td></tr></table>
+</div>
+<h3>رحلة الكلمات</h3>
+<p>يقطّع التطبيق جملتك إلى كلمات. كل كلمة تذهب في <b>سطر وحدها</b>، وأمامها عدد <b>مقاطعها</b>. يجيب micro:bit بـ <b class="ltr">OK</b> + السطر الذي وصله. كل شيء يظهر في السجل. الحروف العربية لا تُرسل.</p>
+<table><tr><th style="width:34%"></th><th>ما يرسله التطبيق</th><th>جواب micro:bit</th></tr>
+<tr><td><b class="ltr">I am happy</b></td><td><span class="ltr" style="display:inline-block"><span class="tok">1_i</span><span class="tok">1_am</span><span class="tok">2_happy</span></span></td><td><span class="ltr" style="display:inline-block"><span class="tok back">OK 1_i</span><span class="tok back">OK 1_am</span><span class="tok back">OK 2_happy</span></span></td></tr></table>
+<h3>دورك: ماذا سيرسل التطبيق؟</h3>
+<table><tr><th style="width:34%"></th><th>ما يرسله التطبيق</th></tr><tr><td><b class="ltr">hello robot</b></td><td class="write"></td></tr><tr><td><b class="ltr">turn right</b></td><td class="write"></td></tr></table>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>اجعل روبوتك يتكلّم · ص 10</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s3">بطاقة 8</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--purple)">الحصة 3 · البطاقة 8</div><h2>الكلمات السحرية</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<p style="margin-bottom:2mm">يبحث micro:bit عن هذه الكلمات في كل سطر. اكتبها في التطبيق، أو قلها مع استمع (بلغة الإنجليزية)!</p>
+<div class="grid2" style="gap:4mm"><table class="dense"><tr><th style="width:46%">بالفرنسية… / أو بالإنجليزية</th><th>micro:bit…</th></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">haut, monte, avance</span><br><span class="kw" style="color:var(--soft)">up, forward</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span>سهم إلى الأعلى</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">bas, descend, recule</span><br><span class="kw" style="color:var(--soft)">down, back</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span>سهم إلى الأسفل</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">gauche</span><br><span class="kw" style="color:var(--soft)">left</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span>سهم إلى اليسار</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">droite</span><br><span class="kw" style="color:var(--soft)">right</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span>سهم إلى اليمين</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">stop, arrete</span><br><span class="kw" style="color:var(--soft)">stop</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span>علامة ×</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">tourne</span><br><span class="kw" style="color:var(--soft)">spin</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span style="display:inline-flex;gap:.8mm"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span></span>يدور (4 أسهم)</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">content, heureux</span><br><span class="kw" style="color:var(--soft)">happy, joy</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>يبتسم</span></td></tr></table><table class="dense"><tr><th style="width:46%">بالفرنسية… / أو بالإنجليزية</th><th>micro:bit…</th></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">triste</span><br><span class="kw" style="color:var(--soft)">sad</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span>حزين</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">peur</span><br><span class="kw" style="color:var(--soft)">scared, afraid</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span>خائف</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">fatigue</span><br><span class="kw" style="color:var(--soft)">sleepy, tired</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>نعسان</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">fete, fiesta, danse</span><br><span class="kw" style="color:var(--soft)">party, dance</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i></span>يحتفل</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">banana</span><br><span class="kw" style="color:var(--soft)">banana</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span>يُخرج لسانه ويغنّي</span></td></tr><tr><td style="padding:.6mm 2mm;line-height:1.25"><span class="kw">boom</span><br><span class="kw" style="color:var(--soft)">boom</span></td><td style="padding:.6mm 2mm;vertical-align:middle"><span style="display:flex;align-items:center;gap:2mm;font-size:9pt"><span class="g5 lit xxs"><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i></span>ينفجر (رقعة شطرنج + صوت غليظ)</span></td></tr></table></div>
+<div class="tip warn" style="margin-top:2.5mm"><b>حروف لاتينية فقط!</b> التطبيق لا يرسل إلا الحروف من a إلى z: الكلمات العربية والحروف ذات النبرات لا تصل. اكتب «fete» و«arrete».</div>
+<h3>المهمة: عرض الروبوت</h3>
+<p>اكتب 4 جمل لروبوتك. كل جملة يجب أن تحرّك micro:bit!</p>
+<table><tr><th style="width:8mm"></th><th>الجملة</th><th style="width:48mm">يجب أن يقوم micro:bit بـ…</th></tr><tr><td class="num">1</td><td class="write" style="height:8mm"></td><td></td></tr><tr><td class="num">2</td><td class="write" style="height:8mm"></td><td></td></tr><tr><td class="num">3</td><td class="write" style="height:8mm"></td><td></td></tr></table>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>اجعل روبوتك يتكلّم · ص 11</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"></div></div>
+
+<div class="cert">
+ <img src="assets/logo-wdiy.svg" style="height:30mm" alt="">
+ <div class="eyebrow" style="color:var(--soft);margin-top:5mm">شهادة</div>
+ <h2>سيّد الروبوتات</h2>
+ <div class="kid">اجعل روبوتك يتكلّم · ورشة micro:bit</div>
+ <div class="line"></div>
+ <p class="kid" style="max-width:130mm">جعل روبوتاً يتكلّم ويستمع ويغيّر وجهه، وربطه بـ micro:bit عبر البلوتوث.</p>
+ <div style="display:flex;gap:8mm;align-items:center;margin:5mm 0"><svg style="height:30mm" viewBox="0 0 260 310"><line x1="130" y1="4" x2="130" y2="26" stroke="#94a3b8" stroke-width="6"/><circle cx="130" cy="30" r="12" fill="#f43f5e"/>
+<rect x="8" y="22" width="244" height="284" rx="42" fill="#0f1b2d" stroke="#334155" stroke-width="5"/>
+<line x1="42" y1="56" x2="108" y2="56" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="152" y1="56" x2="218" y2="56" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+<path d="M59.0 87.0 H101.0 A14 14 0 0 1 115.0 101.0 V123.0 A14 14 0 0 1 101.0 137.0 H59.0 A14 14 0 0 1 45.0 123.0 V101.0 A14 14 0 0 1 59.0 87.0 Z" fill="#0b3d24"/><path d="M159.0 87.0 H201.0 A14 14 0 0 1 215.0 101.0 V123.0 A14 14 0 0 1 201.0 137.0 H159.0 A14 14 0 0 1 145.0 123.0 V101.0 A14 14 0 0 1 159.0 87.0 Z" fill="#0b3d24"/><circle cx="80" cy="112" r="13" fill="#22c55e"/><circle cx="180" cy="112" r="13" fill="#22c55e"/>
+<rect x="40" y="166" width="180" height="90" rx="22" fill="#050b16"/><path d="M72 190 Q130 262 188 190 Z" fill="#334155" stroke="#22c55e" stroke-width="4"/><rect x="75" y="272" width="110" height="12" rx="6" fill="#1e293b"/></svg><span class="g5 lit md"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span></div>
+ <div style="display:flex;gap:20mm;margin-top:6mm;font-size:10pt"><div><div class="line" style="width:50mm;height:8mm"></div>التاريخ</div><div><div class="line" style="width:50mm;height:8mm"></div>التوقيع</div></div>
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/talking-robot</span><span>اجعل روبوتك يتكلّم · ص 12</span></div>
+</section>
+</body>
+</html>

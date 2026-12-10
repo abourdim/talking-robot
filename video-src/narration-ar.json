@@ -1,0 +1,59 @@
+{
+ "lang": "ar",
+ "voice": "ar-SA-HamedNeural",
+ "rate": "+10%",
+ "pitch": "+30Hz",
+ "say": {
+  "micro:bit": "مايكروبِت",
+  "MakeCode": "مَيك كود",
+  "Bluetooth": "بلوتوث",
+  ".hex": "هِكس",
+  "I am happy": "آي آم هابي",
+  "left": "لِفت",
+  "spin": "سبِن",
+  "banana": "بنانا",
+  "OK": "أوكي"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "text": "مرحبا! اليوم نُحيي {robot}روبوتاً {parle}يتكلّم، {ecoute}ويستمع، ويُظهر {emotions}مشاعره، ويتحكّم في {mb}micro:bit!"
+  },
+  {
+   "id": "tour",
+   "text": "هذا هو تطبيق الروبوت المتحدث. هنا {ecris}تكتب، و{boutons}تجعل الروبوت يتكلّم. في الأسفل، {bt}Bluetooth للـ micro:bit. وهنا {visage}وجه الروبوت، {emo}ومشاعره."
+  },
+  {
+   "id": "parler",
+   "text": "اكتب جملة، ثم اضغط على {parler}تحدّث. يقولها الروبوت {dit}بصوت عالٍ، {bouche}وفمه يتحرّك مع كل كلمة!"
+  },
+  {
+   "id": "voix",
+   "text": "في الصوت واللغة، اختر {langue}لغة و{voix}صوتاً. غيّر {vitesse}السرعة، {hauteur}والنبرة: {grave}صوت عملاق غليظ، أو {aigu}صوت فأر صغير!"
+  },
+  {
+   "id": "ecouter",
+   "text": "اضغط على {ecouter}استمع، {parle}وتكلّم في الميكروفون. يكتب الروبوت {ecrit}ما تقوله، ثم {repete}يعيده وحده!"
+  },
+  {
+   "id": "emotions",
+   "text": "للروبوت مشاعر كثيرة. {content}سعيد، {triste}حزين، {surpris}مندهش، {fache}غاضب، {endormi}نعسان. اضغط على شعور: تتغيّر {yeux}عيناه وفمه فوراً."
+  },
+  {
+   "id": "programme",
+   "text": "للـ micro:bit، نفتح {makecode}MakeCode، نلصق {code}برنامج الورشة، ثم {glisse}نسحب ملف .hex إلى اللوحة. {pret}جاهز!"
+  },
+  {
+   "id": "connecter",
+   "text": "اضغط على {connect}اتصال، واختر لوحتك. الآن كل {mot}كلمة تذهب إلى micro:bit، واللوحة {ok}تجيب OK. اضغط على {emo}شعور: يرسم micro:bit نفس الوجه!"
+  },
+  {
+   "id": "mots",
+   "text": "يعرف كلمات سحرية بالإنجليزية. قل {gauche}left: سهم! {content}I am happy: ابتسامة! {tourne}spin: يدور. {chante}وbanana: يغنّي!"
+  },
+  {
+   "id": "outro",
+   "text": "كل شيء {appli}مجاني، في متصفحك. {livret}وكتيّب الورشة ينتظرك أيضاً. هيا، {fin}اجعل روبوتك يتكلّم!"
+  }
+ ]
+}

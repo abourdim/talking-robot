@@ -1,0 +1,53 @@
+{
+ "lang": "en",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+0%",
+ "pitch": "+30Hz",
+ "say": {
+  "micro:bit": "micro bit",
+  "MakeCode": "Make Code",
+  ".hex": "dot hex"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "text": "Hello! Today, we bring to life a {robot}robot that {parle}talks, that {ecoute}listens, that shows its {emotions}feelings, and that controls a {mb}micro:bit!"
+  },
+  {
+   "id": "tour",
+   "text": "Here is the Talking Robot app. On the left, you {ecris}type, and you {boutons}make the robot talk. Below, the {bt}Bluetooth for the micro:bit. On the right, the robot's {visage}face, and its {emo}emotions."
+  },
+  {
+   "id": "parler",
+   "text": "Type a sentence, then click {parler}Speak. The robot {dit}says it out loud, and its {bouche}mouth moves with every word!"
+  },
+  {
+   "id": "voix",
+   "text": "In Voice and Language, pick a {langue}language and a {voix}voice. Change the {vitesse}speed, and the {hauteur}pitch: a {grave}deep giant voice, or a {aigu}tiny mouse voice!"
+  },
+  {
+   "id": "ecouter",
+   "text": "Click {ecouter}Listen, and {parle}speak into the microphone. The robot {ecrit}writes what you say, then {repete}says it back all by itself!"
+  },
+  {
+   "id": "emotions",
+   "text": "The robot has lots of emotions. {content}Happy, {triste}sad, {surpris}surprised, {fache}angry, {endormi}sleepy. Click an emotion: its {yeux}eyes and mouth change right away."
+  },
+  {
+   "id": "programme",
+   "text": "For the micro:bit, open {makecode}MakeCode, paste the {code}workshop program, then {glisse}drag the .hex file onto the board. {pret}Ready!"
+  },
+  {
+   "id": "connecter",
+   "text": "Click {connect}Connect, and pick your board. Now every {mot}word goes to the micro:bit, and the board {ok}answers OK. Click an {emo}emotion: the micro:bit makes the same face!"
+  },
+  {
+   "id": "mots",
+   "text": "It knows magic words. Say {gauche}left: an arrow! {content}I am happy: a smile! {tourne}Spin: it turns around. And {chante}banana: it sings!"
+  },
+  {
+   "id": "outro",
+   "text": "Everything is {appli}free, in your browser. The {livret}workshop booklet is waiting for you too. Now {fin}make your robot talk!"
+  }
+ ]
+}

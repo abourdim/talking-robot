@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Robot Parlant · vidéo enfants</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+/* 1920x1080 stage. Every animation is computed from the time t by render(t) below,
+   so render.mjs can capture any frame exactly. Open in a browser to preview (space = play/pause, ←/→ = seek). */
+:root{
+  --ink:#1d2552; --soft:#3b4470; --line:#9cc9ad; --accent:#15803d; --accent2:#22c55e;
+  --blue:#2f55e0; --red:#e11d48; --lamp:#ffe14d;
+  --app:#0b1226; --app2:#111a33; --appline:#1e293b; --apptext:#e2e8f0; --appmuted:#94a3b8;
+  --kid:"Baloo Bhaijaan 2","Comic Sans MS",system-ui,sans-serif;
+  --ui:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#222}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(160deg,#f1fbf4 0%,#dcf4e4 55%,#c3e9d1 100%);color:var(--ink);font-family:var(--kid)}
+#stage::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(560px 520px at 92% 110%,#ffffff70 0,transparent 70%),
+  radial-gradient(640px 440px at -5% -10%,#ffffffa0 0,transparent 70%)}
+#chrome{position:absolute;top:44px;right:64px;display:flex;align-items:center;gap:22px;z-index:20}
+.pill{font:800 22px var(--ui);letter-spacing:.06em;color:#fff;background:var(--ink);padding:9px 20px;border-radius:99px}
+.brand{display:flex;align-items:center;gap:12px;font:700 26px var(--ui);color:var(--ink)}
+.brand img{height:58px}
+#dots{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:20}
+#dots i{width:14px;height:14px;border-radius:50%;background:#fffc}
+#dots i.on{background:var(--ink);width:40px;border-radius:7px}
+#dots i.done{background:var(--accent)}
+
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+.head{position:absolute;top:44px;left:80px;max-width:1150px}
+.eyebrow{font:800 24px var(--ui);letter-spacing:.12em;text-transform:uppercase}
+.title{font-weight:800;font-size:84px;line-height:1.02;margin-top:6px}
+.pop{opacity:0}
+.big{font-weight:800}
+.card{background:#fff;border-radius:34px;box-shadow:0 10px 0 var(--line),0 18px 40px rgba(29,37,82,.08)}
+.lab{font-weight:700;font-size:40px;line-height:1.1}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+.abs{position:absolute}
+.center{display:flex;align-items:center;justify-content:center}
+.hot{box-shadow:0 10px 0 var(--line),0 0 0 6px #fff,0 0 0 12px var(--accent)!important}
+/* the app, in its dark theme */
+.app{position:absolute;background:var(--app);border:3px solid var(--appline);border-radius:30px;color:var(--apptext);font-family:var(--ui);box-shadow:0 18px 40px rgba(29,37,82,.25)}
+.abtn{display:inline-flex;align-items:center;gap:12px;font:800 30px var(--ui);color:#fff;border-radius:18px;padding:16px 28px;border:3px solid var(--appline);background:var(--app2)}
+.abtn.go{background:var(--accent2);border-color:var(--accent2);color:#04210f}
+.abtn.on{box-shadow:0 0 0 6px #fff,0 0 0 12px var(--accent)}
+.box{background:#050a18;border:3px solid var(--appline);border-radius:18px;padding:22px 26px;font:600 38px var(--ui);color:#f1f5f9;min-height:120px}
+.caret{display:inline-block;width:4px;height:42px;background:var(--accent2);vertical-align:-6px;margin-inline-start:4px}
+.chip{display:inline-flex;align-items:center;gap:12px;font:800 28px var(--ui);letter-spacing:.02em;border-radius:99px;padding:10px 22px;border:3px solid}
+.echip{display:inline-flex;font:800 26px var(--ui);color:#fff;border:3px solid #fff;border-radius:99px;padding:8px 20px;background:var(--app2)}
+.echip.on{border-color:var(--accent2);box-shadow:0 0 0 4px #22c55e55}
+.pkt{position:absolute;font:700 32px var(--mono);padding:10px 18px;border-radius:16px;white-space:nowrap;direction:ltr}
+.bubble{position:absolute;background:#fff;border-radius:40px;padding:26px 40px;font-weight:800;font-size:56px;box-shadow:0 10px 0 var(--line)}
+.bubble::after{content:"";position:absolute;bottom:-34px;left:var(--tail,80px);border:22px solid transparent;border-top:24px solid #fff}
+.bubble.up::after{bottom:auto;top:-44px;border-top-color:transparent;border-bottom:24px solid #fff}
+.shot{position:absolute;border-radius:22px;border:6px solid var(--ink);box-shadow:0 18px 40px rgba(29,37,82,.25);overflow:hidden;background:#020617}
+.shot img{display:block;width:100%}
+.mark{position:absolute;border:7px solid var(--lamp);border-radius:18px;box-shadow:0 0 0 4px var(--ink),0 0 30px #ffe14d}
+.num{position:absolute;width:62px;height:62px;border-radius:50%;background:var(--lamp);color:var(--ink);border:5px solid var(--ink);font:800 32px/52px var(--ui);text-align:center}
+.lrow{display:flex;align-items:center;gap:22px;font-weight:800;font-size:44px;margin-bottom:26px}
+.lrow .n{width:62px;height:62px;border-radius:50%;background:#fff;border:5px solid var(--ink);font:800 32px/52px var(--ui);text-align:center;flex:none}
+.lrow.on .n{background:var(--lamp)}
+/* micro:bit board */
+.mb{direction:ltr;position:absolute;background:#1f2440;border-radius:30px;display:flex;align-items:center;justify-content:center;gap:28px;padding:26px}
+.mb .g{display:grid;grid-template-columns:repeat(5,var(--c,30px));gap:var(--cg,14px)}
+.mb .btn{width:var(--bs,60px);height:var(--bs,60px);border-radius:50%;background:#0c0f20;border:6px solid #6b7394;color:#fff;font:800 calc(var(--bs,60px)*.42) var(--ui);display:flex;align-items:center;justify-content:center}
+/* sliders */
+.sl{position:relative;height:22px;border-radius:11px;background:#1e3a8a;margin-top:18px}
+.sl b{position:absolute;top:-11px;width:44px;height:44px;border-radius:50%;background:var(--accent2);border:5px solid #fff}
+.sel{display:flex;justify-content:space-between;align-items:center;background:#fff;color:#111;border-radius:12px;padding:12px 20px;font:700 30px var(--ui);margin-top:14px}
+
+html[lang=ar] .head,html[lang=ar] .lab,html[lang=ar] .big,html[lang=ar] .card,html[lang=ar] .pill,html[lang=ar] .lrow,html[lang=ar] .bubble,html[lang=ar] .app{direction:rtl}
+html[lang=ar] .eyebrow,html[lang=ar] .pill{font-family:var(--kid);letter-spacing:0}
+html[lang=ar] .eyebrow{font-size:30px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="chrome"><span class="pill">POUR LES ENFANTS</span><span class="brand"><img src="../assets/logo-wdiy.svg" alt="">workshop-diy</span></div>
+  <div id="dots"></div>
+
+  <!-- 1 intro -->
+  <section class="scene" id="s-intro">
+    <img id="i-logo" class="abs pop" src="../assets/logo-wdiy.svg" style="left:150px;top:170px;height:200px" alt="">
+    <div id="i-title" class="abs pop" style="left:150px;top:410px;width:900px">
+      <div class="eyebrow" style="color:var(--accent);font-size:34px">Un atelier micro:bit V2</div>
+      <div class="big" style="font-size:140px;line-height:1">Fais parler</div>
+      <div class="big" style="font-size:140px;line-height:1;color:var(--accent)">ton robot !</div>
+    </div>
+    <div id="i-chips" class="abs" style="left:150px;top:860px;display:flex;gap:18px">
+      <span id="i-c1" class="chip pop" style="border-color:var(--ink);background:#fff">Il parle</span>
+      <span id="i-c2" class="chip pop" style="border-color:var(--ink);background:#fff">Il écoute</span>
+      <span id="i-c3" class="chip pop" style="border-color:var(--ink);background:#fff">Émotions</span>
+      <span id="i-c4" class="chip pop" style="border-color:var(--accent);color:var(--accent);background:#fff">micro:bit</span>
+    </div>
+    <div id="i-robot" class="abs pop" style="left:1180px;top:200px"></div>
+    <svg id="i-waves" class="abs" style="left:1390px;top:300px" width="500" height="400"></svg>
+    <div id="i-mb" class="mb pop" style="left:1560px;top:730px;--c:22px;--cg:8px;padding:18px"><div class="g" id="i-g"></div></div>
+  </section>
+
+  <!-- 2 tour: the real app -->
+  <section class="scene" id="s-tour">
+    <div class="head"><div class="eyebrow" style="color:var(--accent)">Robot Parlant</div><div class="title">Voici l'appli</div></div>
+    <div id="t-shot" class="shot pop"><img id="t-img" alt=""><div id="t-marks"></div></div>
+    <div id="t-list" class="abs" style="width:470px">
+      <div class="lrow pop" id="t-l1"><span class="n">1</span><span>Écrire</span></div>
+      <div class="lrow pop" id="t-l2"><span class="n">2</span><span>Parler, écouter</span></div>
+      <div class="lrow pop" id="t-l3"><span class="n">3</span><span>Bluetooth</span></div>
+      <div class="lrow pop" id="t-l4"><span class="n">4</span><span>Le visage</span></div>
+      <div class="lrow pop" id="t-l5"><span class="n">5</span><span>Les émotions</span></div>
+    </div>
+  </section>
+
+  <!-- 3 parler -->
+  <section class="scene" id="s-parler">
+    <div class="head"><div class="eyebrow" style="color:var(--accent)">Parler</div><div class="title">Le robot dit ta phrase</div></div>
+    <div id="p-app" class="app" style="left:90px;top:300px;width:940px;height:560px;padding:40px">
+      <div style="font:800 26px var(--ui);letter-spacing:.06em;color:var(--appmuted)">TEXTE</div>
+      <div class="box" style="margin-top:16px;height:220px"><span id="p-txt"></span><span id="p-caret" class="caret"></span></div>
+      <div style="display:flex;gap:20px;margin-top:34px">
+        <span id="p-speak" class="abtn go">▶ <span>Parler</span></span><span class="abtn">Stop</span><span class="abtn">Écouter</span>
+      </div>
+    </div>
+    <div id="p-robot" class="abs" style="left:1330px;top:400px"></div>
+    <div id="p-bub" class="bubble pop" style="left:1100px;top:230px;max-width:760px;font-size:50px;--tail:330px"><span id="p-bt"></span></div>
+    <svg id="p-cur" class="abs" style="left:0;top:0" width="70" height="90" viewBox="0 0 70 90"><path d="M6 4 L6 70 L22 56 L34 84 L46 78 L34 52 L56 52 Z" fill="#fff" stroke="#1d2552" stroke-width="6" stroke-linejoin="round"/></svg>
+  </section>
+
+  <!-- 4 voix -->
+  <section class="scene" id="s-voix">
+    <div class="head"><div class="eyebrow" style="color:var(--accent)">Voix et langue</div><div class="title">Choisis sa voix</div></div>
+    <div id="v-app" class="app" style="left:90px;top:270px;width:820px;height:720px;padding:34px 40px">
+      <div id="v-lang"><div style="font:800 28px var(--ui);letter-spacing:.06em">LANGUE</div><div class="sel"><span id="v-langv">Français</span><span>▾</span></div></div>
+      <div id="v-voix" style="margin-top:34px"><div style="font:800 28px var(--ui);letter-spacing:.06em">VOIX</div><div class="sel"><span id="v-voixv">Voix 1</span><span>▾</span></div></div>
+      <div id="v-vit" style="margin-top:40px"><div style="font:800 28px var(--ui);letter-spacing:.06em">DÉBIT · VITESSE</div><div class="sl"><b id="v-k1"></b></div></div>
+      <div id="v-hau" style="margin-top:50px"><div style="font:800 28px var(--ui);letter-spacing:.06em">TONALITÉ · HAUTEUR</div><div class="sl"><b id="v-k2"></b></div></div>
+    </div>
+    <div id="v-big" class="abs pop card center" style="left:1000px;top:270px;width:400px;height:720px;flex-direction:column;gap:20px;padding:20px"><div id="v-rb1"></div><svg width="340" height="110" viewBox="0 0 340 110"><path id="v-w1" fill="none" stroke="#1d2552" stroke-width="8" stroke-linecap="round"/></svg><span class="lab">Voix grave</span></div>
+    <div id="v-small" class="abs pop card center" style="left:1460px;top:270px;width:400px;height:720px;flex-direction:column;gap:20px;padding:20px"><div id="v-rb2"></div><svg width="340" height="110" viewBox="0 0 340 110"><path id="v-w2" fill="none" stroke="#15803d" stroke-width="8" stroke-linecap="round"/></svg><span class="lab">Voix aiguë</span></div>
+  </section>
+
+  <!-- 5 ecouter -->
+  <section class="scene" id="s-ecouter">
+    <div class="head"><div class="eyebrow" style="color:var(--accent)">Écouter</div><div class="title">Le robot t'écoute</div></div>
+    <div id="e-mic" class="abs card center" style="left:90px;top:300px;width:460px;height:560px;flex-direction:column;gap:30px">
+      <svg width="260" height="330" viewBox="0 0 260 330"><g id="e-rings" fill="none" stroke="#15803d" stroke-width="10" stroke-linecap="round"></g>
+        <rect x="90" y="30" width="80" height="150" rx="40" fill="#1d2552"/><path d="M60 130 Q60 220 130 220 Q200 220 200 130" fill="none" stroke="#1d2552" stroke-width="14" stroke-linecap="round"/><rect x="122" y="220" width="16" height="60" fill="#1d2552"/><rect x="80" y="276" width="100" height="16" rx="8" fill="#1d2552"/></svg>
+      <span id="e-btn" class="abtn" style="background:var(--app);font-size:32px">Écouter</span>
+    </div>
+    <div id="e-app" class="app pop" style="left:600px;top:300px;width:700px;height:300px;padding:30px">
+      <div style="font:800 24px var(--ui);letter-spacing:.06em;color:var(--appmuted)">TEXTE</div>
+      <div class="box" style="margin-top:14px;height:170px;font-size:40px"><span id="e-txt"></span><span class="caret"></span></div>
+    </div>
+    <div id="e-robot" class="abs" style="left:1420px;top:380px"></div>
+    <div id="e-bub" class="bubble up pop" style="left:1150px;top:790px;width:600px;text-align:center;font-size:48px;--tail:390px"><span id="e-bt"></span></div>
+  </section>
+
+  <!-- 6 emotions: the real faces -->
+  <section class="scene" id="s-emotions">
+    <div class="head"><div class="eyebrow" style="color:var(--accent)">Émotions</div><div class="title">Il change de tête</div></div>
+    <div id="m-row" class="abs" style="left:70px;top:280px;width:1780px;display:flex;justify-content:space-between"></div>
+    <div id="m-bar" class="abs pop app" style="left:160px;top:810px;width:1600px;padding:26px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center"></div>
+  </section>
+
+  <!-- 7 programme -->
+  <section class="scene" id="s-programme">
+    <div class="head"><div class="eyebrow" style="color:var(--accent)">Le programme</div><div class="title">On remplit le micro:bit</div></div>
+    <div id="g-1" class="abs pop card center" style="left:120px;top:330px;width:460px;height:380px;flex-direction:column;gap:20px"><img src="../assets/robot-head.svg" style="height:170px" alt=""><span class="lab">MakeCode</span><span class="mono" style="font-size:26px;color:var(--soft)">makecode.microbit.org</span></div>
+    <div id="g-2" class="abs pop card center" style="left:730px;top:330px;width:460px;height:380px;flex-direction:column;gap:20px"><img src="../assets/robot-calm.svg" style="height:170px" alt=""><span class="lab">programme de l'atelier</span><span class="mono" style="font-size:26px;color:var(--soft)">makecode.ts</span></div>
+    <div id="g-3" class="abs pop card center" style="left:1340px;top:330px;width:460px;height:380px;flex-direction:column;gap:20px"><img src="../assets/robot-wow.svg" style="height:170px" alt=""><span class="lab" style="direction:ltr">.hex → micro:bit</span></div>
+    <svg class="abs" style="left:0;top:0" width="1920" height="1080"><path id="g-a1" pathLength="1" d="M600 520 H710" stroke="#15803d" stroke-width="14" stroke-linecap="round"/><path id="g-a2" pathLength="1" d="M1210 520 H1320" stroke="#15803d" stroke-width="14" stroke-linecap="round"/></svg>
+    <div id="g-ok" class="abs pop card center" style="left:660px;top:780px;width:600px;height:180px;gap:30px"><div id="g-g" style="display:grid;grid-template-columns:repeat(5,22px);gap:10px"></div><span class="lab" style="font-size:56px;color:var(--accent)">Prêt !</span></div>
+  </section>
+
+  <!-- 8 connecter -->
+  <section class="scene" id="s-connecter">
+    <div class="head"><div class="eyebrow" style="color:var(--accent)">Bluetooth</div><div class="title">L'appli parle au micro:bit</div></div>
+    <div class="abs card center" style="left:90px;top:300px;width:520px;height:600px;flex-direction:column;gap:24px">
+      <svg width="300" height="200" viewBox="0 0 220 160"><rect x="30" y="10" width="160" height="110" rx="12" fill="#1d2552"/><rect x="42" y="22" width="136" height="86" rx="6" fill="#0b1226"/><path d="M10 128 H210 L196 148 H24 Z" fill="#94a3b8" stroke="#1d2552" stroke-width="5" stroke-linejoin="round"/></svg>
+      <div id="k-conn" class="abtn go" style="font-size:30px;padding:14px 26px">Connecter</div>
+      <div id="k-emo" class="echip pop" style="background:#0b1226;font-size:34px;padding:12px 30px">Content</div>
+    </div>
+        <div id="k-mb" class="mb" style="left:1290px;top:340px;--c:44px;--cg:16px;--bs:84px;padding:40px 36px"><div class="btn">A</div><div class="g" id="k-g"></div><div class="btn">B</div></div>
+    <svg class="abs" style="left:0;top:0" width="1920" height="1080"><g id="k-waves"></g></svg>
+    <div id="k-pk"></div>
+    <div id="k-ok" class="abs pop chip" style="left:700px;top:880px;border-color:var(--accent);color:var(--accent);background:#fff;font-size:36px"><span style="width:20px;height:20px;border-radius:50%;background:var(--accent2)"></span>Connecté</div>
+  </section>
+
+  <!-- 9 mots magiques -->
+  <section class="scene" id="s-mots">
+    <div class="head"><div class="eyebrow" style="color:var(--accent)">Mots magiques</div><div class="title">Il comprend tes mots</div></div>
+    <div id="w-0" class="abs pop card center" style="left:80px;top:290px;width:410px;height:640px;flex-direction:column;gap:36px"><span id="w-k0" class="mono" style="font-size:52px;font-weight:700"></span><span style="font:800 50px var(--ui)">↓</span><div class="mb" style="position:relative;--c:34px;--cg:12px;padding:30px"><div class="g" id="w-g0"></div></div><span class="lab" style="font-size:34px">une flèche</span></div>
+    <div id="w-1" class="abs pop card center" style="left:530px;top:290px;width:410px;height:640px;flex-direction:column;gap:36px"><span id="w-k1" class="mono" style="font-size:40px;font-weight:700"></span><span style="font:800 50px var(--ui)">↓</span><div class="mb" style="position:relative;--c:34px;--cg:12px;padding:30px"><div class="g" id="w-g1"></div></div><span class="lab" style="font-size:34px">un sourire</span></div>
+    <div id="w-2" class="abs pop card center" style="left:980px;top:290px;width:410px;height:640px;flex-direction:column;gap:36px"><span id="w-k2" class="mono" style="font-size:52px;font-weight:700"></span><span style="font:800 50px var(--ui)">↓</span><div class="mb" style="position:relative;--c:34px;--cg:12px;padding:30px"><div class="g" id="w-g2"></div></div><span class="lab" style="font-size:34px">un tour</span></div>
+    <div id="w-3" class="abs pop card center" style="left:1430px;top:290px;width:410px;height:640px;flex-direction:column;gap:36px"><span id="w-k3" class="mono" style="font-size:52px;font-weight:700"></span><span style="font:800 50px var(--ui)">↓</span><div class="mb" style="position:relative;--c:34px;--cg:12px;padding:30px"><div class="g" id="w-g3"></div></div><span class="lab" style="font-size:34px">une chanson</span>
+      <svg id="w-notes" class="abs" style="left:300px;top:250px" width="100" height="160" viewBox="0 0 100 160"><g fill="#15803d"><ellipse cx="22" cy="120" rx="16" ry="12"/><rect x="34" y="40" width="7" height="82"/><path d="M34 40 Q70 50 70 80 Q60 60 41 60 Z"/></g></svg></div>
+  </section>
+
+  <!-- 10 outro -->
+  <section class="scene" id="s-outro">
+    <img id="u-logo" class="abs pop" src="../assets/logo-wdiy.svg" style="left:660px;top:130px;height:300px" alt="">
+    <div id="u-l1" class="abs pop card center" style="left:240px;top:500px;width:1100px;height:120px;gap:20px;font-size:52px;font-weight:800"><img src="../assets/robot-head.svg" style="height:70px" alt=""><span class="mono" style="font-size:44px">abourdim.github.io/talking-robot</span></div>
+    <div id="u-l2" class="abs pop card center" style="left:390px;top:660px;width:800px;height:110px;gap:20px;font-size:44px;font-weight:800"><img src="../assets/robot-calm.svg" style="height:70px" alt="">Le livret gratuit</div>
+    <div id="u-fin" class="abs pop center big" style="left:0;width:1580px;top:820px;font-size:84px;color:var(--accent)">Fais parler ton robot !</div>
+    <div id="u-robot" class="abs" style="left:200px;top:110px;transform:scale(.7);transform-origin:0 0"></div>
+    <div id="u-qr" class="abs pop card center" style="left:1470px;top:300px;width:400px;flex-direction:column;padding:28px 20px 20px"><img src="../share/qr-app.svg" style="width:340px;height:340px" alt=""><span class="lab" style="font-size:40px;color:var(--accent);margin-top:8px">Scanne-moi !</span></div>
+  </section>
+</div>
+
+<script src="app-rects.js"></script>
+<script>
+const LANG=new URLSearchParams(location.search).get('lang')||'fr';
+document.documentElement.lang=LANG;
+document.write('<script src="timeline-'+LANG+'.js"><\/script><script src="scenes-i18n.js"><\/script>');
+</script>
+<script>
+// ---------------------------------------------------------------- helpers
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const easeOut=p=>1-Math.pow(1-p,3);
+const backOut=p=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(p-1,3)+c*Math.pow(p-1,2);};
+const prog=(t,a,d=.5)=>clamp((t-a)/d);
+const DICT=(window.I18N||{})[LANG]||null; window.__untranslated=[];
+const tr=s=>{ if(!DICT) return s; if(s in DICT) return DICT[s]; window.__untranslated.push(s); return s; };
+const RTL=LANG==='ar';
+
+const TL=window.TIMELINE, SC=TL.scenes;
+window.__missing=[];
+let CUR=null;
+function W(key,n=1,fallback=1){ const name=n>1?key+n:key;
+  if(CUR.cues && name in CUR.cues) return CUR.cues[name];
+  window.__missing.push(CUR.id+':'+name); return fallback; }
+function pop(el,t,a,kind='pop'){
+  if(typeof el==='string') el=$(el);
+  const p=prog(t,a,.55);
+  el.style.opacity=clamp(p*2.2);
+  if(kind==='pop') el.style.transform=`scale(${p<=0?.6:lerp(.6,1,backOut(p))})`;
+  else if(kind==='rise') el.style.transform=`translateY(${lerp(60,0,easeOut(p))}px)`;
+  return p;
+}
+const draw=(id,t,a,d=.9)=>{ const p=easeOut(prog(t,a,d)); const el=$(id); el.setAttribute('stroke-dasharray','1 1'); el.setAttribute('stroke-dashoffset',String(1-p)); el.style.opacity=p>0?1:0; return p; };
+// how open the mouth is: follows the narration's own words (0 = closed)
+function talk(t,from=0){ if(t<from) return 0; const w=CUR.words.find(w=>t>=w.t&&t<w.t+w.d); return w?.35+.65*Math.abs(Math.sin((t-w.t)*17)):0; }
+
+// ---- the robot head, drawn like the app's
+const rr=(cx,cy,w,h,r)=>{ r=Math.min(r,h/2,w/2); const x=cx-w/2,y=cy-h/2; return `M${x+r} ${y} H${x+w-r} A${r} ${r} 0 0 1 ${x+w} ${y+r} V${y+h-r} A${r} ${r} 0 0 1 ${x+w-r} ${y+h} H${x+r} A${r} ${r} 0 0 1 ${x} ${y+h-r} V${y+r} A${r} ${r} 0 0 1 ${x+r} ${y} Z`; };
+function robot(id,scale=1){
+  $(id).innerHTML=`<svg width="${260*scale}" height="${310*scale}" viewBox="0 0 260 310">
+   <line x1="130" y1="4" x2="130" y2="26" stroke="#94a3b8" stroke-width="6"/><circle cx="130" cy="30" r="12" fill="#f43f5e"/>
+   <rect x="8" y="22" width="244" height="284" rx="42" fill="#0f1b2d" stroke="#334155" stroke-width="5"/>
+   <g id="${id}-conf"></g>
+   <line id="${id}-b1" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line id="${id}-b2" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+   <path id="${id}-e1" fill="#0b3d24"/><path id="${id}-e2" fill="#0b3d24"/>
+   <circle id="${id}-p1" r="13" fill="#22c55e"/><circle id="${id}-p2" r="13" fill="#22c55e"/>
+   <rect x="40" y="166" width="180" height="90" rx="22" fill="#050b16"/>
+   <path id="${id}-m" fill="#334155" stroke="#22c55e" stroke-width="4"/>
+   <rect x="75" y="272" width="110" height="12" rx="6" fill="#1e293b"/></svg>`;
+}
+function face(id,emo='neutral',open=0,look=0){
+  const B={neutral:[60,60,60,60],happy:[56,56,56,56],sad:[70,54,54,70],angry:[50,70,70,50],surprised:[44,44,44,44],sleepy:[64,64,64,64],party:[54,54,54,54],robot:[60,60,60,60],silly:[52,60,60,52],scared:[70,52,52,70]}[emo]||[60,60,60,60];
+  const set=(k,a)=>{ const e=$(id+'-'+k); for(const n in a) e.setAttribute(n,a[n]); };
+  set('b1',{x1:42,y1:B[0],x2:108,y2:B[1]}); set('b2',{x1:152,y1:B[2],x2:218,y2:B[3]});
+  const eh=emo==='sleepy'?12:emo==='surprised'||emo==='scared'?62:50;
+  set('e1',{d:rr(80,112,70,eh,14)}); set('e2',{d:rr(180,112,70,eh,14)});
+  const pr=emo==='sleepy'?0:emo==='surprised'||emo==='scared'?9:13, pc=emo==='robot'?'#38bdf8':'#22c55e';
+  set('p1',{cx:80+look*12,cy:112,r:pr,fill:pc}); set('p2',{cx:180+look*12,cy:112,r:pr,fill:pc});
+  let m;
+  if(open>0) m=rr(130,211,110,10+58*open,30);
+  else if(emo==='happy'||emo==='party'||emo==='silly') m='M72 190 Q130 262 188 190 Z';
+  else if(emo==='sad'||emo==='scared') m='M80 240 Q130 182 180 240 Z';
+  else if(emo==='surprised') m=rr(130,211,46,56,23);
+  else if(emo==='angry') m=rr(130,214,120,14,7);
+  else if(emo==='robot') m=rr(130,211,120,22,4);
+  else m=rr(130,211,100,14,7);
+  set('m',{d:m, stroke:emo==='angry'?'#f43f5e':'#22c55e'});
+  $(id+'-conf').innerHTML=emo==='party'?[[30,50,'#facc15'],[220,46,'#38bdf8'],[40,150,'#f43f5e'],[214,150,'#22c55e'],[130,150,'#facc15']].map(([x,y,c],i)=>`<rect x="${x}" y="${y}" width="14" height="14" rx="3" fill="${c}" transform="rotate(${i*25} ${x+7} ${y+7})"/>`).join(''):'';
+}
+
+// micro:bit 5x5, images copied from makecode.ts
+function grid5(id,size){ $(id).innerHTML=Array.from({length:25},()=>`<i style="width:${size}px;height:${size}px;border-radius:5px;background:#5a1d1d;display:block"></i>`).join(''); }
+function set5(id,rows){ [...$(id).children].forEach((c,i)=>{ const on=rows&&rows[Math.floor(i/5)][i%5]==='#'; c.style.background=on?'#ff3b30':'#5a1d1d'; c.style.boxShadow=on?'0 0 12px #ff3b30':'none'; }); }
+const I5={OFF:['.....','.....','.....','.....','.....'],
+  NEUTRAL:['.....','.....','.#.#.','.....','.###.'],HAPPY:['.....','.#.#.','.....','#...#','.###.'],SILLY:['.#.#.','.#.#.','.....','.###.','..#..'],
+  N:['..#..','.###.','#.#.#','..#..','..#..'],E:['..#..','...#.','#####','...#.','..#..'],S:['..#..','..#..','#.#.#','.###.','..#..'],W:['..#..','.#...','#####','.#...','..#..']};
+
+// ---- build
+grid5('i-g',22); grid5('g-g',22); grid5('k-g',44); [0,1,2,3].forEach(i=>grid5('w-g'+i,34));
+robot('i-robot',1.45); robot('p-robot',1.3); robot('e-robot',1.1); robot('v-rb1',1.05); robot('v-rb2',.62); robot('u-robot',1.4);
+$('dots').innerHTML=SC.map(()=>'<i></i>').join('');
+
+// tour: the real capture, with its parts marked
+const SHOT={w:1250, k:1250/1440}, RECTS=window.APP_RECTS[LANG];
+const shotLeft=RTL?590:90, shotTop=215;
+Object.assign($('t-shot').style,{left:shotLeft+'px',top:shotTop+'px',width:SHOT.w+'px'});
+$('t-img').src=`../assets/captures/app-${LANG}.jpg`;
+Object.assign($('t-list').style,{left:(RTL?80:1390)+'px',top:'330px'});
+const MARKS=[RECTS.text,RECTS.btns,RECTS.ble,RECTS.head,RECTS.emo];
+$('t-marks').innerHTML=MARKS.map((r,i)=>{ const k=SHOT.k, x=r[0]*k-10, y=r[1]*k-10, w=r[2]*k+20, h=r[3]*k+20;
+  return `<div id="t-m${i}" class="mark" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:0"></div><div id="t-n${i}" class="num" style="left:${RTL?x+w-40:x-22}px;top:${y-26}px;opacity:0">${i+1}</div>`; }).join('');
+
+// emotions: the real faces from the app
+const EMOS=[['happy','Content'],['sad','Triste'],['surprised','Surpris'],['angry','Fâché'],['sleepy','Somnolent']];
+$('m-row').innerHTML=EMOS.map(([k,l])=>`<div id="m-${k}" class="card pop center" style="width:330px;height:470px;flex-direction:column;gap:14px;padding:14px;background:#0b1226"><img src="../assets/captures/emo-${k}.jpg" style="width:300px;border-radius:20px" alt=""><span class="lab" style="color:#fff;font-size:38px">${l}</span></div>`).join('');
+$('m-bar').innerHTML=['Neutre','Content','Triste','Fâché','Furieux','Surpris','Rire','Rigolo','Effrayé','Fête','Robot','Intello','Somnolent'].map((l,i)=>`<span id="m-b${i}" class="echip">${l}</span>`).join('');
+
+// the magic words, as the kid types them (the micro:bit only reads latin letters)
+const KW={fr:['gauche','je suis content','tourne','banana'],en:['left','I am happy','spin','banana'],ar:['left','I am happy','spin','banana']}[LANG];
+KW.forEach((w,i)=>$('w-k'+i).textContent=w);
+const SAY={fr:['Bonjour ! Je suis un robot.','Bonjour robot !'],en:['Hello! I am a robot.','Hello robot!'],ar:['مرحبا! أنا روبوت.','مرحبا يا روبوت!']}[LANG];
+const SENT={fr:['2_bonjour','2_robot'],en:['2_hello','2_robot'],ar:['2_hello','2_robot']}[LANG];
+const LANGNAME={fr:'Français',en:'English (US)',ar:'العربية'}[LANG];
+
+// translate every text node of the stage (French text -> LANG)
+if(DICT){
+  const keep=/^(micro:bit|micro:bit V2|workshop-diy|MakeCode|Bluetooth|abourdim\.github\.io\/talking-robot|makecode\.microbit\.org|makecode\.ts|\.hex → micro:bit|left|I am happy|spin|banana|gauche|je suis content|tourne|Français|▶|▾|A|B|\d|↓)$/;
+  const it=document.createTreeWalker($('stage'),NodeFilter.SHOW_TEXT); let n;
+  while((n=it.nextNode())){ const raw=n.nodeValue, k=raw.trim(); if(!k || keep.test(k) || /^[\d\s°.·→←↓✓✗×=+-]+$/.test(k)) continue;
+    n.nodeValue=raw.replace(k,tr(k)); }
+}
+$('v-langv').textContent=LANGNAME;
+
+// ---------------------------------------------------------------- scenes
+const S={};
+S.intro=(t)=>{
+  pop('i-logo',t,.15); pop('i-title',t,.6,'rise');
+  const tr0=W('robot',1,2), tp=W('parle',1,3), te=W('ecoute',1,4), tm=W('emotions',1,5), tb=W('mb',1,6);
+  pop('i-robot',t,tr0-.3); pop('i-c1',t,tp,'rise'); pop('i-c2',t,te,'rise'); pop('i-c3',t,tm,'rise'); pop('i-c4',t,tb,'rise'); pop('i-mb',t,tb);
+  const emo=t>tm&&t<tm+1.6?'happy':'neutral';
+  face('i-robot',emo,emo==='happy'?0:talk(t),Math.sin(t*.8)*.6);
+  // sound waves from the mouth while it speaks
+  const o=talk(t); let h=''; for(let k=0;k<3;k++){ const ph=((t*1.2)+k/3)%1; h+=`<path d="M${190+ph*200} ${200-50-ph*60} Q${225+ph*240} 200 ${190+ph*200} ${200+50+ph*60}" fill="none" stroke="#15803d" stroke-width="10" stroke-linecap="round" opacity="${o>0&&t>tr0?(1-ph):0}"/>`; }
+  $('i-waves').innerHTML=RTL?'':h;
+  set5('i-g',t>tb?I5.HAPPY:I5.OFF);
+};
+S.tour=(t)=>{
+  pop('t-shot',t,.2,'rise');
+  const K=['ecris','boutons','bt','visage','emo'], T=K.map((k,i)=>W(k,1,2+i*2));
+  K.forEach((k,i)=>{ pop('t-l'+(i+1),t,T[i]-.2,'rise'); const on=t>=T[i]&&(i===4||t<T[i+1]);
+    $('t-l'+(i+1)).classList.toggle('on',on); $('t-m'+i).style.opacity=on?1:t>=T[i]?.0:0; $('t-n'+i).style.opacity=t>=T[i]?1:0; });
+};
+S.parler=(t)=>{
+  const tp=W('parler',1,3), td=W('dit',1,4.5), tb=W('bouche',1,6);
+  const full=SAY[0], n=Math.floor(clamp(t/(tp-.4))*full.length);
+  $('p-txt').textContent=full.slice(0,n); $('p-caret').style.opacity=t<tp?(Math.floor(t*2)%2):0;
+  $('p-speak').classList.toggle('on',t>tp-.2&&t<tp+.5);
+  $('p-cur').style.transform=`translate(${RTL?840:210}px,${720+(t>tp-.2&&t<tp+.1?6:0)}px)`; $('p-cur').style.opacity=t>tp-1.2&&t<tp+1?1:0;
+  pop('p-bub',t,td-.2);
+  // the bubble fills word by word, the mouth moves with the voice
+  const words=full.split(' '), k=Math.min(words.length,Math.floor(clamp((t-td)/1.6)*words.length)+(t>td?1:0));
+  $('p-bt').textContent=words.slice(0,k).join(' ');
+  face('p-robot','neutral',t>td?talk(t):0,0);
+  $('p-robot').style.transform=`scale(${t>tb&&t<tb+1.2?1.05:1})`;
+};
+S.voix=(t)=>{
+  const tl=W('langue',1,1.5), tv=W('voix',1,2.5), ts=W('vitesse',1,3.5), th=W('hauteur',1,5), tg=W('grave',1,6.5), ta=W('aigu',1,8);
+  $('v-lang').style.opacity=t>tl-.3?1:.35; $('v-voix').style.opacity=t>tv-.3?1:.35; $('v-vit').style.opacity=t>ts-.3?1:.35; $('v-hau').style.opacity=t>th-.3?1:.35;
+  $('v-voixv').textContent=(t>tv?'2':'1')+' · '+tr('Voix');
+  // the knobs move; then low for the giant, high for the mouse
+  const sp=t<ts?.45:t<th?.45+.3*Math.sin((t-ts)*2.5):.5;
+  const pi=t<th?.45:t<tg?.45+.35*Math.sin((t-th)*2.5):t<ta?.08:.92;
+  const w=740;
+  $('v-k1').style.left=(RTL?(1-sp):sp)*w+'px'; $('v-k2').style.left=(RTL?(1-pi):pi)*w+'px';
+  pop('v-big',t,tg-.3); pop('v-small',t,ta-.3);
+  const wave=(f,a,ph)=>{ let d=''; for(let x=0;x<=340;x+=4){ d+=(x?'L':'M')+x+' '+(55+a*Math.sin(x/340*Math.PI*2*f+ph)).toFixed(1)+' '; } return d; };
+  $('v-w1').setAttribute('d',wave(1.5,40,-t*4)); $('v-w2').setAttribute('d',wave(7,22,-t*14));
+  face('v-rb1','angry',t>tg&&t<ta?talk(t):0,0); face('v-rb2','happy',t>ta?talk(t):0,0);
+  $('v-big').classList.toggle('hot',t>tg&&t<ta); $('v-small').classList.toggle('hot',t>ta);
+};
+S.ecouter=(t)=>{
+  const te=W('ecouter',1,1), tp=W('parle',1,2.5), tw=W('ecrit',1,4), tr2=W('repete',1,5.5);
+  $('e-btn').classList.toggle('on',t>te-.1); $('e-btn').style.background=t>te-.1?'#e11d48':'var(--app)';
+  let h=''; if(t>tp-.3&&t<tw+1.2){ for(let k=0;k<3;k++){ const ph=((t*1.4)+k/3)%1, r=100+ph*90; h+=`<circle cx="130" cy="105" r="${r}" opacity="${(1-ph)*.8}"/>`; } }
+  $('e-rings').innerHTML=h;
+  pop('e-app',t,tp-.2,'rise');
+  const full=SAY[1], n=Math.floor(clamp((t-tw+.3)/1.2)*full.length);
+  $('e-txt').textContent=full.slice(0,Math.max(0,n));
+  pop('e-bub',t,tr2-.2); $('e-bt').textContent=full;
+  face('e-robot',t>tw&&t<tr2?'surprised':'happy',t>tr2?talk(t):0,RTL?.6:-.6);
+};
+S.emotions=(t)=>{
+  const K=['content','triste','surpris','fache','endormi'], T=K.map((k,i)=>W(k,1,2+i*.9)), ty=W('yeux',1,7);
+  EMOS.forEach(([k],i)=>{ pop('m-'+k,t,T[i]-.2); $('m-'+k).classList.toggle('hot',t>=T[i]&&(i===4?t<ty:t<T[i+1])); });
+  pop('m-bar',t,ty-.4,'rise');
+  // a click runs along the bar after "eyes"
+  const ORDER=[1,2,5,3,12]; const j=t>ty?Math.floor((t-ty)/.7)%5:-1;
+  [...$('m-bar').children].forEach((c,i)=>c.classList.toggle('on',j>=0&&i===ORDER[j]));
+  if(j>=0) EMOS.forEach(([k],i)=>$('m-'+k).classList.toggle('hot',i===j));
+};
+S.programme=(t)=>{
+  const tm=W('makecode',1,1), tc=W('code',1,4), tg=W('glisse',1,6), tr2=W('pret',1,8);
+  pop('g-1',t,tm); draw('g-a1',t,tc-.4,.4); pop('g-2',t,tc); draw('g-a2',t,tg-.4,.4); pop('g-3',t,tg);
+  pop('g-ok',t,tr2-.4,'rise'); set5('g-g',t>tr2?I5.HAPPY:I5.OFF);
+};
+S.connecter=(t)=>{
+  const tc=W('connect',1,1.5), tm=W('mot',1,4), tk=W('ok',1,6), te=W('emo',1,8);
+  $('k-conn').classList.toggle('on',t>tc&&t<tc+1.4);
+  pop('k-ok',t,tc+1); pop('k-emo',t,te-.3); $('k-emo').classList.toggle('on',t>te);
+  let h=''; if(t>tc+.5){ const vis=clamp((t-tc-.5)/.4);
+    for(let k=0;k<4;k++){ const ph=((t-tc)*.6+k/4)%1, x=660+ph*560, r=40+ph*30;
+      h+=`<path d="M${x} ${560-r} A ${r} ${r} 0 0 1 ${x} ${560+r}" fill="none" stroke="#2f55e0" stroke-width="12" stroke-linecap="round" opacity="${vis*.5*(ph<.15?ph/.15:ph>.85?(1-ph)/.15:1)}"/>`; } }
+  $('k-waves').innerHTML=h;
+  // one word per line goes out; the micro:bit answers "OK ..." on each
+  const pk=[]; let face5=t<tc+.5?I5.OFF:I5.NEUTRAL;
+  SENT.forEach((s,i)=>{ const t0=tm+i*1.1;
+    if(t>t0&&t<t0+1.1){ const p=easeOut(clamp((t-t0)/1)); pk.push(`<div class="pkt" style="left:${lerp(640,1080,p)}px;top:${430}px;background:#fff;border:4px solid #2f55e0;color:#1d2552">${s}</div>`); }
+    const t1=Math.max(tk,t0+1.1)+i*.5;
+    if(t>t1&&t<t1+1.2){ const p=easeOut(clamp((t-t1)/1.1)); pk.push(`<div class="pkt" style="left:${lerp(1060,640,p)}px;top:${640}px;background:#dcfce7;border:4px solid #15803d;color:#14532d">OK ${s}</div>`); } });
+  if(t>te&&t<te+1.2){ const p=easeOut(clamp((t-te)/1.1)); pk.push(`<div class="pkt" style="left:${lerp(640,1080,p)}px;top:${430}px;background:#fff;border:4px solid #2f55e0;color:#1d2552">EMO:happy</div>`); }
+  if(t>te+1.1) face5=I5.HAPPY;
+  $('k-pk').innerHTML=pk.join('');
+  set5('k-g',face5);
+};
+S.mots=(t)=>{
+  const T=[W('gauche',1,1.5),W('content',1,4),W('tourne',1,6.5),W('chante',1,9)];
+  T.forEach((a,i)=>{ pop('w-'+i,t,a-.3); $('w-'+i).classList.toggle('hot',t>=a&&(i===3||t<T[i+1])); });
+  set5('w-g0',t>T[0]?I5.W:I5.OFF); set5('w-g1',t>T[1]?I5.HAPPY:I5.OFF);
+  // spin: N, E, S, W every 110 ms, twice, then a pause (as in makecode.ts)
+  let sp=I5.OFF; if(t>T[2]){ const x=(t-T[2])%1.6; if(x<.88) sp=[I5.N,I5.E,I5.S,I5.W][Math.floor(x/.11)%4]; }
+  set5('w-g2',sp); set5('w-g3',t>T[3]?I5.SILLY:I5.OFF);
+  const b=t>T[3]?Math.abs(Math.sin((t-T[3])*5))*20:0; $('w-notes').style.opacity=t>T[3]?1:0; $('w-notes').style.transform=`translateY(${-b}px)`;
+};
+S.outro=(t)=>{
+  pop('u-logo',t,.2); pop('u-l1',t,W('appli',1,2),'rise'); pop('u-l2',t,W('livret',1,4),'rise'); pop('u-fin',t,W('fin',1,6));
+  pop('u-qr',t,W('appli',1,2)-.3);
+  face('u-robot',t>W('fin',1,6)+1.3?'happy':'neutral',talk(t),0);
+};
+
+// ---------------------------------------------------------------- render(t)
+const FADE=.35;
+function render(T){
+  let idx=SC.findIndex(s=>T>=s.start && T<s.start+s.dur); if(idx<0) idx=T<0?0:SC.length-1;
+  const sc=SC[idx]; CUR=sc; const t=T-sc.start;
+  document.querySelectorAll('.scene').forEach(el=>{ el.style.visibility='hidden'; el.style.opacity=0; });
+  const el=$('s-'+sc.id); el.style.visibility='visible';
+  let o=1; if(idx>0) o=Math.min(o,clamp(t/FADE)); if(idx<SC.length-1) o=Math.min(o,clamp((sc.dur-t)/FADE));
+  el.style.opacity=o;
+  S[sc.id](t,sc.dur);
+  [...$('dots').children].forEach((d,i)=>{ d.className=i===idx?'on':i<idx?'done':''; });
+}
+window.render=render;
+window.TOTAL=TL.total;
+
+if(!window.CAPTURE){
+  document.body.style.cssText='margin:0;background:#222;display:flex;justify-content:center;align-items:flex-start';
+  const st=$('stage'); const fit=()=>{ const k=Math.min(innerWidth/1920,innerHeight/1080); st.style.transform=`scale(${k})`; st.style.transformOrigin='0 0'; document.body.style.height=(1080*k)+'px'; st.parentElement.style.width=(1920*k)+'px'; };
+  fit(); addEventListener('resize',fit);
+  let T=+(new URLSearchParams(location.search).get('t')||0), playing=!new URLSearchParams(location.search).has('t'), last=performance.now();
+  addEventListener('keydown',e=>{ if(e.key===' ')playing=!playing; if(e.key==='ArrowRight')T+=5; if(e.key==='ArrowLeft')T=Math.max(0,T-5); });
+  const loop=now=>{ if(playing) T+=(now-last)/1000; last=now; if(T>TL.total) T=0; render(T); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

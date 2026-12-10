@@ -1,0 +1,53 @@
+{
+ "lang": "fr",
+ "voice": "fr-FR-RemyMultilingualNeural",
+ "rate": "+2%",
+ "pitch": "+30Hz",
+ "say": {
+  "micro:bit": "micro bit",
+  "MakeCode": "Make Code",
+  ".hex": "point hex"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "text": "Bonjour ! Aujourd'hui, on fait vivre un {robot}robot qui {parle}parle, qui {ecoute}écoute, qui montre ses {emotions}émotions, et qui commande un {mb}micro:bit !"
+  },
+  {
+   "id": "tour",
+   "text": "Voici l'appli Robot Parlant. À gauche, tu {ecris}écris et tu {boutons}fais parler le robot. Plus bas, le {bt}Bluetooth pour le micro:bit. À droite, le {visage}visage du robot, et ses {emo}émotions."
+  },
+  {
+   "id": "parler",
+   "text": "Écris une phrase, puis clique sur {parler}Parler. Le robot la {dit}dit à voix haute, et sa {bouche}bouche bouge avec chaque mot !"
+  },
+  {
+   "id": "voix",
+   "text": "Dans Voix et langue, choisis une {langue}langue et une {voix}voix. Change la {vitesse}vitesse, et la {hauteur}hauteur : une {grave}voix grave de géant, ou une {aigu}petite voix de souris !"
+  },
+  {
+   "id": "ecouter",
+   "text": "Clique sur {ecouter}Écouter, et {parle}parle dans le micro. Le robot {ecrit}écrit ce que tu dis, puis il le {repete}répète tout seul !"
+  },
+  {
+   "id": "emotions",
+   "text": "Le robot a plein d'émotions. {content}Content, {triste}triste, {surpris}surpris, {fache}fâché, {endormi}endormi. Clique sur une émotion : ses {yeux}yeux et sa bouche changent tout de suite."
+  },
+  {
+   "id": "programme",
+   "text": "Pour le micro:bit, on ouvre {makecode}MakeCode, on colle le {code}programme de l'atelier, puis on {glisse}glisse le fichier .hex sur la carte. {pret}Prêt !"
+  },
+  {
+   "id": "connecter",
+   "text": "Clique sur {connect}Connecter, et choisis ta carte. Maintenant, chaque {mot}mot part vers le micro:bit, et la carte {ok}répond OK. Clique sur une {emo}émotion : le micro:bit fait la même tête !"
+  },
+  {
+   "id": "mots",
+   "text": "Il connaît des mots magiques. Dis {gauche}gauche : une flèche ! {content}Je suis content : un sourire ! {tourne}Tourne : il fait un tour. Et {chante}banana : il chante !"
+  },
+  {
+   "id": "outro",
+   "text": "Tout est {appli}gratuit, dans ton navigateur. Le {livret}livret de l'atelier t'attend aussi. À toi de {fin}faire parler ton robot !"
+  }
+ ]
+}

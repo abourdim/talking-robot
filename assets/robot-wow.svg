@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>Robot (wow)</title>
+  <line x1="100" y1="40" x2="100" y2="18" stroke="#1d2552" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="100" cy="14" r="10" fill="#facc15" stroke="#1d2552" stroke-width="5"/>
+  <rect x="12" y="82" width="26" height="46" rx="9" fill="#3f6df2" stroke="#1d2552" stroke-width="5"/><rect x="162" y="82" width="26" height="46" rx="9" fill="#3f6df2" stroke="#1d2552" stroke-width="5"/>
+  <rect x="32" y="38" width="136" height="132" rx="34" fill="#eef3fb" stroke="#1d2552" stroke-width="6"/>
+  <rect x="48" y="60" width="104" height="80" rx="20" fill="#1d2552"/>
+  <circle cx="76" cy="92" r="14" fill="none" stroke="#5ee0ff" stroke-width="6"/><circle cx="76" cy="92" r="5" fill="#5ee0ff"/><circle cx="124" cy="92" r="14" fill="none" stroke="#5ee0ff" stroke-width="6"/><circle cx="124" cy="92" r="5" fill="#5ee0ff"/>
+  <ellipse cx="100" cy="120" rx="8" ry="9" fill="#5ee0ff"/>
+  <circle cx="76" cy="156" r="4" fill="#1d2552"/><circle cx="100" cy="156" r="4" fill="#1d2552"/><circle cx="124" cy="156" r="4" fill="#1d2552"/>
+  
+</svg>
